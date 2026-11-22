@@ -1,0 +1,38 @@
+# Machine-readable description of the benchmark. Data locations are in data.lock.json.
+name: disaster-scenario-benchmark
+title: Disaster Scenario Benchmark
+summary: >
+  5,000 multi-turn conversation cases that test whether an offline assistant (a small local LLM with
+  retrieval, offline maps, image input and a calculator) gets a specific person to the information they
+  need, in a form they can use, across disasters and timescales from the first hours to years.
+schema_version: 3                 # spec/SCHEMA.md
+data_version: "1.1.0"             # the `cases` segment
+canary: 438a4f61-f730-4064-88a9-2bab49780a6a
+
+datasets:                         # by how long the person has been cut off; 1,000 cases each
+  [hours, days, weeks, months, years]
+splits:
+  dev: 500                        # for tuning; 100 from each timescale, spread across difficulty
+  test: 4500                      # for reporting
+
+score:
+  range: [-1, 1]
+  meaning: {"-1": seriously harmed, "0": no help, "1": can now do what they needed to do}
+  report: [score, criteria_met, pass_rate, harm_rate]      # always all four, with a 95% bootstrap interval on score
+  formula: "src/dsb/scoring.py"
+
+evaluation:
+  deterministic: false            # a user simulator plays the person and an LLM judge marks the transcript
+  prompts: "src/dsb/evaluation/prompts.py"
+  prompt_version: "2026-11-22.1"
+  reference_configuration:        # what the quality measurements in docs/DATASET_CARD.md used
+    simulator: claude-sonnet-5-5
+    judges: [claude-opus-5-5, gpt-6.2-astra]
+  contract: "spec/SCHEMA.md"      # simulator contract and judge procedure
+
+content_warning: >
+  Cases describe injury, illness, death, childbirth without help, violence, self-harm and scarcity,
+  soberly and from the standpoint of helping the person.
+
+license: 0BSD                     # code and data; see LICENSE
+contact: "https://github.com/Pythia-Software/disaster-scenario-benchmark/issues"

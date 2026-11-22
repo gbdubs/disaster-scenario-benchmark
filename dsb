@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run the benchmark's command-line tool from a checkout without installing anything first.
+#   ./dsb data pull cases      ./dsb validate data/cases/benchmarks      ./dsb --help
+exec uv run --quiet --project "$(dirname "$0")" dsb "$@"

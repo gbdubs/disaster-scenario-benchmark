@@ -1,0 +1,199 @@
+# Areas of the benchmark. Each area has one manager.
+# `weights` are relative shares within each timescale (hours, days, weeks, months, years).
+# tools/quotas.py turns them into integer quotas that sum to `per_timescale` in every column,
+# and applies the tier mix below. Do not hand-edit quotas; edit weights and re-run.
+
+per_timescale: 1000
+
+# Which area owns a borderline case: the one that owns the PRIMARY DELIVERABLE, the thing the person
+# walks away with. Preparing infant food is FOD; assessing why a baby will not feed is MCH; powering a
+# feeding pump is PWR. A dosing sum inside a medical case is the medical area's; SCI owns a case only
+# when the calculation, model or program is itself what the person asked for.
+
+# Share of each disaster tier within each timescale. Rows sum to 100.
+# Column means are none 15, regional 30, national 30, far_fetched 25.
+tier_mix:
+  hours:  {none: 30, regional: 35, national: 20, far_fetched: 15}
+  days:   {none: 22, regional: 38, national: 23, far_fetched: 17}
+  weeks:  {none: 12, regional: 35, national: 30, far_fetched: 23}
+  months: {none: 7,  regional: 25, national: 37, far_fetched: 31}
+  years:  {none: 4,  regional: 17, national: 40, far_fetched: 39}
+
+areas:
+  TRM:
+    name: Trauma and emergency first aid
+    scope: >
+      Injuries and sudden emergencies in the body: bleeding, fractures, burns, head and spine injury,
+      wounds and wound care over time, choking, drowning, cardiac arrest, shock, bites and stings,
+      poisoning and overdose, eye injuries, improvised splints, carries and evacuation of the injured.
+    weights: [11, 9, 5, 4, 3]
+  ILL:
+    name: Illness, chronic conditions and medicines
+    scope: >
+      Non-traumatic medicine: infections, fevers, gastrointestinal illness, respiratory illness, skin,
+      dental and eye problems, chronic disease without a supply chain (diabetes, hypertension, asthma,
+      epilepsy, dialysis, thyroid, psychiatric medication), medication identification, dosing, expiry,
+      substitution, interactions, withdrawal, antibiotics stewardship, long-term care without clinicians.
+    weights: [6, 9, 10, 9, 8]
+  MCH:
+    name: Reproductive health, birth, children, elders and disability
+    scope: >
+      Care across the lifespan: contraception, sexual and reproductive health, pregnancy complications,
+      miscarriage, unassisted birth, newborn and infant care and feeding problems, childhood illness and
+      dosing by weight, child safety and development, elder care, dementia, mobility and sensory
+      disability, medical-device dependence, caregiving under strain, handing a dependent person's care
+      over to someone else.
+    weights: [4, 6, 6, 6, 5]
+  PSY:
+    name: Mind, grief, relationships and end of life
+    scope: >
+      Acute stress and panic, grief, suicidal crisis, trauma, substance dependence, sleep, children's fear,
+      morale and isolation, conflict within households and groups, moral injury and hard choices,
+      palliative care, dying, death and care of the dead at the family scale, ritual and meaning.
+    weights: [4, 4, 6, 6, 5]
+  WAT:
+    name: Water, sanitation and hygiene
+    scope: >
+      Finding water, judging and treating it, storage, wells and pumps, rain catchment, desalination,
+      household plumbing when service fails, toilets and human waste, greywater, handwashing, laundry,
+      menstrual hygiene, keeping a household clean and disease-free without utilities.
+    weights: [6, 9, 8, 6, 5]
+  FOD:
+    name: Food safety, storage, cooking and nutrition
+    scope: >
+      What is safe to eat after outages and floods, refrigeration loss, preservation (canning, drying,
+      salting, fermenting, smoking), pests in stored food, cooking without utilities, rationing and
+      inventory, nutrition and deficiency, special diets, infant and medical feeding, stretching supplies.
+    weights: [3, 8, 8, 7, 5]
+  FOR:
+    name: Wild food - foraging, hunting, fishing and trapping
+    scope: >
+      Identifying edible, medicinal and poisonous plants, fungi, shellfish and animals by region and
+      season; hunting, trapping, fishing and field dressing; processing and safety of wild foods;
+      look-alikes; sustainable harvest; parasites and zoonoses.
+    weights: [1, 3, 6, 6, 4]
+  AGR:
+    name: Growing food and keeping livestock
+    scope: >
+      Gardens and field crops by climate, soil fertility, seed saving, propagation, pests and disease,
+      irrigation, season extension, staple calories, orchards, poultry, small and large livestock,
+      breeding, pasture, bees, draft animals, tools and yields, planning a food year.
+    weights: [0, 1, 5, 10, 12]
+  SHL:
+    name: Shelter, heat, cold and fire
+    scope: >
+      Staying alive in weather: hypothermia and heat illness prevention, improvised and damaged shelter,
+      heating and cooling without utilities, fire-making and fire safety, carbon monoxide, chimneys and
+      stoves, insulation, clothing and bedding, wintering and summering a house, long-term housing.
+    weights: [8, 7, 5, 5, 4]
+  PWR:
+    name: Power, fuel and light
+    scope: >
+      Generators, solar, batteries, inverters, vehicle power, fuel storage and substitution, wood gas and
+      biogas, lighting, electrical safety, keeping critical devices running (including this computer),
+      refrigeration, small hydro and wind, rebuilding local electricity.
+    weights: [4, 7, 6, 6, 6]
+  NAV:
+    name: Navigation, maps, travel and transport
+    scope: >
+      Finding where you are and where to go using offline maps: evacuation and return routes, terrain,
+      water crossings, distance and time estimates, navigation without GPS, travel on foot, bicycle,
+      vehicle, boat and animal, loads, fuel range, route hazards, finding resources and places on a map,
+      long migrations.
+    weights: [10, 7, 6, 4, 3]
+  COM:
+    name: Communication, signals, radio and information
+    scope: >
+      Reaching people without networks: signalling for rescue, radios (FRS/GMRS, CB, ham, shortwave,
+      weather), antennas, message protocols, family reunification, record keeping, judging rumors,
+      keeping devices and data alive, computing offline, local networks, writing and printing, mail,
+      privacy on a shared device, checking in on neighbors and coordinating pickups and meeting points.
+    weights: [6, 5, 5, 4, 4]
+  HAZ:
+    name: Hazard-specific protective action
+    scope: >
+      What to do about the threat itself: earthquake, flood, fire, wind, tsunami, volcano, lightning,
+      extreme weather; radiological and nuclear (fallout, shielding, dose, potassium iodide,
+      decontamination); chemical releases; biological threats and personal protection; structural
+      assessment of damaged buildings; and reasoning about novel or unidentified threats from first
+      principles.
+    weights: [11, 7, 5, 3, 2]
+  SEC:
+    name: Security, conflict and dealing with authority
+    scope: >
+      Personal and household safety from other people: de-escalation, securing a home or camp, travel
+      safety, checkpoints, curfews and martial law, civilians in war (shelling, drones, unexploded
+      ordnance, occupation), rights and obligations, detention, firearms safety and lawful defensive use,
+      protecting children, gender-based violence, scams and exploitation.
+    weights: [5, 5, 5, 5, 4]
+  FIX:
+    name: Repair and maintenance
+    scope: >
+      Keeping things working: vehicles and small engines, bicycles, plumbing, roofs and structures,
+      appliances, tools, pumps, chainsaws, electronics, clothing and footwear, glasses, improvising
+      parts, diagnosing faults, salvaging and assessing salvaged goods.
+    weights: [3, 5, 6, 7, 6]
+  MAK:
+    name: Making things - materials, chemistry and rebuilding technology
+    scope: >
+      Producing what can no longer be bought: soap, lye, charcoal, lime, glue, rope, cloth, leather,
+      paper, ink, candles, alcohol, vinegar, basic medicines and disinfectants, pottery, glass, bricks,
+      blacksmithing and metal recovery, carpentry and building, mills, simple machines, and the order in
+      which technologies can be rebuilt.
+    weights: [0, 1, 3, 6, 8]
+  CPH:
+    name: Community and public health
+    scope: >
+      Health at the scale of a shelter, camp, neighborhood or town: outbreak recognition and control,
+      isolation and quarantine, vaccination and cold chain, vector and rodent control, camp sanitation,
+      mass care, running a clinic without doctors, triage of many patients, management of the dead,
+      occupational and environmental exposures.
+    weights: [1, 3, 5, 5, 5]
+  GOV:
+    name: Community organization, governance and economy
+    scope: >
+      People working together: organising neighbors, meetings and decisions, division of labor, shared
+      stores, dispute resolution and justice, security rotas, trade, barter, currency, record systems,
+      property and inheritance, integrating newcomers, constitutions and law, relations between groups;
+      in the first hours and days, who checks on whom, sharing a generator or a vehicle, running a
+      street or a shelter floor.
+    weights: [2, 1, 3, 5, 7]
+  EDU:
+    name: Teaching, child-rearing and passing on knowledge
+    scope: >
+      Schooling children without schools, teaching reading and mathematics, apprenticeships and training
+      adults in trades and medicine, curricula, preserving and copying knowledge, libraries, teaching
+      science from scratch, raising children through upheaval, languages and translation.
+    weights: [0, 1, 2, 4, 6]
+  LIF:
+    name: Everyday life and general reference
+    scope: >
+      The ordinary uses of the internet when it is gone: recipes and substitutions, household how-to,
+      homework help, general knowledge, history, health questions that are not emergencies, hobbies,
+      games and entertainment, music, religion and holidays, etiquette, writing, calendars, time and
+      astronomy, settling arguments.
+    weights: [5, 4, 4, 4, 5]
+  ADM:
+    name: Recovery, money, property and paperwork
+    scope: >
+      The administrative side of disaster: documenting damage, insurance, disaster aid, replacing
+      documents, tenants and landlords, employment, debt, cash and banking failures, contracts, wills,
+      custody and guardianship, fraud, cleaning up and rebuilding (mold, debris, contractors), deciding
+      whether to return or relocate, recording displacement and losses from the first day, and over the
+      long run tenancy, income, and re-establishing identity and credentials.
+    weights: [2, 4, 5, 4, 3]
+  ANI:
+    name: Animals - pets, working animals, wildlife and pests
+    scope: >
+      Pet first aid, feeding and evacuation, veterinary care without a vet, working dogs and horses,
+      dangerous wildlife encounters, snakes, insects, rodents and other pests, rabies and zoonoses,
+      abandoned and feral animals, humane euthanasia.
+    weights: [3, 3, 3, 3, 3]
+  SCI:
+    name: Calculation, science, engineering and code
+    scope: >
+      Needs where the tool's calculator, code execution and quantitative reasoning do the work: unit
+      conversion, dosing and dilution arithmetic, structural and load estimates, sizing systems, surveying
+      and astronomy, statistics for decisions, small programs and data handling, cryptography, deriving
+      what is needed from first principles, checking someone else's numbers.
+    weights: [2, 2, 3, 4, 5]

@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "project": "pythia-disaster-scenario-bench",
+  "bucket": "pythia-disaster-scenario-bench-data",
+  "canary": "438a4f61-f730-4064-88a9-2bab49780a6a",
+  "segments": {
+    "cases": {
+      "audience": "Anyone running an evaluation: the runner, the user simulator and the judge. Also corpus planners, who read each case's knowledge_sources.",
+      "contains": "The 5,000 case files (benchmarks/<timescale>/<AREA>/), MANIFEST.jsonl (one line per case: classification, eligibility for scored runs, dev/test split, file hash) and a README.",
+      "version": "1.1.0",
+      "object": "cases/cases-1.1.0.zip",
+      "generation": "1795369812913285",
+      "sha256": "d4c92f2acf97d7380d15b3e2d4642265dfa72fb9aa84c5ea5af966ace729368f",
+      "tree_sha256": "0635016af848218f0300d0bcfac5c0559320627dccb58e55d202e7d4fcd6c078",
+      "bytes": 32352647,
+      "files": 5003,
+      "published": "2026-11-22",
+      "history": [
+        {
+          "version": "1.0.0",
+          "object": "cases/cases-1.0.0.zip",
+          "generation": "1795359569928676",
+          "sha256": "664ec8d9e3e74e73af6894dc669cdf25ed7637c31be64bddb431afd4535b8084",
+          "published": "2026-11-22",
+          "message": "First published version: 5,000 cases in schema v3, as completed on 2026-11-22."
+        },
+        {
+          "version": "1.1.0",
+          "object": "cases/cases-1.1.0.zip",
+          "generation": "1795369812913285",
+          "sha256": "d4c92f2acf97d7380d15b3e2d4642265dfa72fb9aa84c5ea5af966ace729368f",
+          "published": "2026-11-22",
+          "message": "Dev split is now exactly 500 (100 per timescale); LICENSE (BSD0) added. No case file changed."
+        }
+      ]
+    },
+    "authoring": {
+      "audience": "Anyone changing the benchmark: adding, rewriting, re-checking or auditing cases with the authoring pipeline. Needs `cases` as well.",
+      "contains": "Area plans and their reviews, slots and cards (areas/), fact-check records and audits (reviews/), and pipeline state: run ledger, selection, duplicate reports, distribution reports, the list of disputed cases (pipeline/).",
+      "version": "1.0.1",
+      "object": "authoring/authoring-1.0.1.zip",
+      "generation": "1795369822165282",
+      "sha256": "cc98b6d0b3429e0ed169dc78e63f780f0ef367df8c06481236b054d8767d8395",
+      "tree_sha256": "10b80d36ab21808671183b60762f91800ebfb5edaa8283f7920228148ea082b0",
+      "bytes": 9137221,
+      "files": 4047,
+      "published": "2026-11-22",
+      "history": [
+        {
+          "version": "1.0.0",
+          "object": "authoring/authoring-1.0.0.zip",
+          "generation": "1795359576963414",
+          "sha256": "4ab20e978526c88acb3af99130b2e0fc10e5aebf65e9469781458ce3b041da50",
+          "published": "2026-11-22",
+          "message": "First published version: 5,000 cases in schema v3, as completed on 2026-11-22."
+        },
+        {
+          "version": "1.0.1",
+          "object": "authoring/authoring-1.0.1.zip",
+          "generation": "1795369822165282",
+          "sha256": "cc98b6d0b3429e0ed169dc78e63f780f0ef367df8c06481236b054d8767d8395",
+          "published": "2026-11-22",
+          "message": "LICENSE (BSD0) added; README titles updated. No other change."
+        }
+      ]
+    },
+    "evidence": {
+      "audience": "Anyone judging whether the benchmark can be trusted: reviewers, and maintainers deciding on a process change.",
+      "contains": "Conversations played end to end and marked by two judges (trials/), repeat audits (audits/), and the small experiments on fact-check convergence, rubric size and difficulty with their results (experiments/).",
+      "version": "1.0.1",
+      "object": "evidence/evidence-1.0.1.zip",
+      "generation": "1795369826033895",
+      "sha256": "1b45d72914431c423de1e5eb018f6cb39513f8de8e37711bfbc3d1e5ee508b4c",
+      "tree_sha256": "bfb1a0059eabff590e102b0c22351095a4719d325f0690ea2900e0cb7576fb64",
+      "bytes": 1396739,
+      "files": 440,
+      "published": "2026-11-22",
+      "history": [
+        {
+          "version": "1.0.0",
+          "object": "evidence/evidence-1.0.0.zip",
+          "generation": "1795359583418472",
+          "sha256": "fc05c9b4415c84e17aded80a9333f42c10dc4ab58e59ee308789ee2f9a1baef2",
+          "published": "2026-11-22",
+          "message": "First published version: 5,000 cases in schema v3, as completed on 2026-11-22."
+        },
+        {
+          "version": "1.0.1",
+          "object": "evidence/evidence-1.0.1.zip",
+          "generation": "1795369826033895",
+          "sha256": "1b45d72914431c423de1e5eb018f6cb39513f8de8e37711bfbc3d1e5ee508b4c",
+          "published": "2026-11-22",
+          "message": "LICENSE (BSD0) added; README titles updated. No other change."
+        }
+      ]
+    },
+    "history": {
+      "audience": "Maintainers who need the record. Not needed to run or change the benchmark.",
+      "contains": "The first 250-case pilot in the earlier format (pilot-v2/), the first generation of cards and slots (first-generation/), and raw agent transcripts, logs and design reviews from every run (run-logs/).",
+      "version": "1.0.1",
+      "object": "history/history-1.0.1.zip",
+      "generation": "1795369842252353",
+      "sha256": "fe750bd89df24792bb22e8ab96105aac661054d09ed146ab003ba19a0d163432",
+      "tree_sha256": "03cf4b6db640447f69795923887a41916962e9f1becc521396aad9dcce1b01ee",
+      "bytes": 77604284,
+      "files": 11253,
+      "published": "2026-11-22",
+      "history": [
+        {
+          "version": "1.0.0",
+          "object": "history/history-1.0.0.zip",
+          "generation": "1795359602355918",
+          "sha256": "48140a1e44c485044dda7d57dcb3bc4420d979eeb3b65348256fe7b60022360e",
+          "published": "2026-11-22",
+          "message": "First published version: 5,000 cases in schema v3, as completed on 2026-11-22."
+        },
+        {
+          "version": "1.0.1",
+          "object": "history/history-1.0.1.zip",
+          "generation": "1795369842252353",
+          "sha256": "fe750bd89df24792bb22e8ab96105aac661054d09ed146ab003ba19a0d163432",
+          "published": "2026-11-22",
+          "message": "LICENSE (BSD0) added; README titles updated. No other change."
+        }
+      ]
+    }
+  },
+  "uses": {
+    "evaluate": {
+      "segments": [
+        "cases"
+      ],
+      "description": "run a system against the benchmark"
+    },
+    "update": {
+      "segments": [
+        "cases",
+        "authoring"
+      ],
+      "description": "change or extend the benchmark"
+    },
+    "review": {
+      "segments": [
+        "cases",
+        "evidence"
+      ],
+      "description": "examine the benchmark's quality"
+    },
+    "all": {
+      "segments": [
+        "cases",
+        "authoring",
+        "evidence",
+        "history"
+      ],
+      "description": "everything"
+    }
+  }
+}
