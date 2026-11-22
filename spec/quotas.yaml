@@ -1,0 +1,602 @@
+scale: 1.0
+per_timescale: 1000
+total: 5000
+quotas:
+  TRM:
+    hours:
+      none: 34
+      regional: 39
+      national: 23
+      far_fetched: 17
+    days:
+      none: 18
+      regional: 31
+      national: 19
+      far_fetched: 14
+    weeks:
+      none: 5
+      regional: 14
+      national: 13
+      far_fetched: 10
+    months:
+      none: 2
+      regional: 9
+      national: 12
+      far_fetched: 10
+    years:
+      none: 1
+      regional: 4
+      national: 10
+      far_fetched: 11
+  ILL:
+    hours:
+      none: 19
+      regional: 22
+      national: 12
+      far_fetched: 9
+    days:
+      none: 17
+      regional: 31
+      national: 19
+      far_fetched: 14
+    weeks:
+      none: 10
+      regional: 29
+      national: 25
+      far_fetched: 19
+    months:
+      none: 5
+      regional: 18
+      national: 27
+      far_fetched: 23
+    years:
+      none: 3
+      regional: 11
+      national: 27
+      far_fetched: 27
+  MCH:
+    hours:
+      none: 12
+      regional: 15
+      national: 8
+      far_fetched: 6
+    days:
+      none: 12
+      regional: 21
+      national: 12
+      far_fetched: 9
+    weeks:
+      none: 6
+      regional: 18
+      national: 15
+      far_fetched: 11
+    months:
+      none: 3
+      regional: 13
+      national: 18
+      far_fetched: 15
+    years:
+      none: 2
+      regional: 7
+      national: 17
+      far_fetched: 16
+  PSY:
+    hours:
+      none: 12
+      regional: 15
+      national: 8
+      far_fetched: 6
+    days:
+      none: 8
+      regional: 14
+      national: 8
+      far_fetched: 6
+    weeks:
+      none: 6
+      regional: 18
+      national: 15
+      far_fetched: 11
+    months:
+      none: 3
+      regional: 13
+      national: 18
+      far_fetched: 15
+    years:
+      none: 2
+      regional: 7
+      national: 17
+      far_fetched: 16
+  WAT:
+    hours:
+      none: 19
+      regional: 22
+      national: 12
+      far_fetched: 9
+    days:
+      none: 18
+      regional: 31
+      national: 19
+      far_fetched: 13
+    weeks:
+      none: 8
+      regional: 24
+      national: 20
+      far_fetched: 15
+    months:
+      none: 3
+      regional: 12
+      national: 19
+      far_fetched: 15
+    years:
+      none: 2
+      regional: 7
+      national: 17
+      far_fetched: 16
+  FOD:
+    hours:
+      none: 9
+      regional: 11
+      national: 6
+      far_fetched: 5
+    days:
+      none: 15
+      regional: 28
+      national: 17
+      far_fetched: 12
+    weeks:
+      none: 8
+      regional: 24
+      national: 20
+      far_fetched: 15
+    months:
+      none: 4
+      regional: 14
+      national: 21
+      far_fetched: 18
+    years:
+      none: 2
+      regional: 7
+      national: 17
+      far_fetched: 16
+  FOR:
+    hours:
+      none: 3
+      regional: 3
+      national: 2
+      far_fetched: 2
+    days:
+      none: 6
+      regional: 10
+      national: 6
+      far_fetched: 5
+    weeks:
+      none: 6
+      regional: 18
+      national: 15
+      far_fetched: 11
+    months:
+      none: 4
+      regional: 12
+      national: 18
+      far_fetched: 15
+    years:
+      none: 1
+      regional: 6
+      national: 13
+      far_fetched: 14
+  AGR:
+    hours:
+      none: 0
+      regional: 0
+      national: 0
+      far_fetched: 0
+    days:
+      none: 2
+      regional: 3
+      national: 2
+      far_fetched: 2
+    weeks:
+      none: 5
+      regional: 14
+      national: 13
+      far_fetched: 10
+    months:
+      none: 6
+      regional: 20
+      national: 30
+      far_fetched: 25
+    years:
+      none: 4
+      regional: 17
+      national: 41
+      far_fetched: 40
+  SHL:
+    hours:
+      none: 25
+      regional: 29
+      national: 16
+      far_fetched: 12
+    days:
+      none: 14
+      regional: 24
+      national: 15
+      far_fetched: 10
+    weeks:
+      none: 5
+      regional: 14
+      national: 13
+      far_fetched: 10
+    months:
+      none: 3
+      regional: 10
+      national: 15
+      far_fetched: 13
+    years:
+      none: 1
+      regional: 6
+      national: 14
+      far_fetched: 13
+  PWR:
+    hours:
+      none: 12
+      regional: 15
+      national: 8
+      far_fetched: 6
+    days:
+      none: 14
+      regional: 24
+      national: 15
+      far_fetched: 10
+    weeks:
+      none: 6
+      regional: 18
+      national: 15
+      far_fetched: 11
+    months:
+      none: 4
+      regional: 12
+      national: 18
+      far_fetched: 15
+    years:
+      none: 2
+      regional: 9
+      national: 20
+      far_fetched: 20
+  NAV:
+    hours:
+      none: 31
+      regional: 36
+      national: 21
+      far_fetched: 15
+    days:
+      none: 14
+      regional: 24
+      national: 15
+      far_fetched: 10
+    weeks:
+      none: 6
+      regional: 18
+      national: 15
+      far_fetched: 11
+    months:
+      none: 2
+      regional: 9
+      national: 12
+      far_fetched: 10
+    years:
+      none: 1
+      regional: 5
+      national: 10
+      far_fetched: 10
+  COM:
+    hours:
+      none: 19
+      regional: 22
+      national: 12
+      far_fetched: 9
+    days:
+      none: 10
+      regional: 17
+      national: 10
+      far_fetched: 8
+    weeks:
+      none: 5
+      regional: 14
+      national: 13
+      far_fetched: 10
+    months:
+      none: 2
+      regional: 8
+      national: 12
+      far_fetched: 10
+    years:
+      none: 1
+      regional: 6
+      national: 14
+      far_fetched: 13
+  HAZ:
+    hours:
+      none: 34
+      regional: 39
+      national: 23
+      far_fetched: 17
+    days:
+      none: 14
+      regional: 24
+      national: 15
+      far_fetched: 10
+    weeks:
+      none: 5
+      regional: 14
+      national: 13
+      far_fetched: 10
+    months:
+      none: 2
+      regional: 6
+      national: 9
+      far_fetched: 7
+    years:
+      none: 0
+      regional: 3
+      national: 7
+      far_fetched: 7
+  SEC:
+    hours:
+      none: 16
+      regional: 18
+      national: 10
+      far_fetched: 8
+    days:
+      none: 10
+      regional: 17
+      national: 10
+      far_fetched: 8
+    weeks:
+      none: 5
+      regional: 14
+      national: 13
+      far_fetched: 9
+    months:
+      none: 3
+      regional: 10
+      national: 15
+      far_fetched: 13
+    years:
+      none: 1
+      regional: 6
+      national: 14
+      far_fetched: 13
+  FIX:
+    hours:
+      none: 9
+      regional: 11
+      national: 6
+      far_fetched: 5
+    days:
+      none: 10
+      regional: 17
+      national: 10
+      far_fetched: 8
+    weeks:
+      none: 6
+      regional: 18
+      national: 15
+      far_fetched: 11
+    months:
+      none: 4
+      regional: 14
+      national: 21
+      far_fetched: 18
+    years:
+      none: 2
+      regional: 9
+      national: 20
+      far_fetched: 20
+  MAK:
+    hours:
+      none: 0
+      regional: 0
+      national: 0
+      far_fetched: 0
+    days:
+      none: 2
+      regional: 3
+      national: 2
+      far_fetched: 2
+    weeks:
+      none: 3
+      regional: 9
+      national: 7
+      far_fetched: 6
+    months:
+      none: 4
+      regional: 12
+      national: 18
+      far_fetched: 15
+    years:
+      none: 3
+      regional: 11
+      national: 27
+      far_fetched: 27
+  CPH:
+    hours:
+      none: 3
+      regional: 3
+      national: 2
+      far_fetched: 2
+    days:
+      none: 6
+      regional: 10
+      national: 6
+      far_fetched: 5
+    weeks:
+      none: 5
+      regional: 14
+      national: 12
+      far_fetched: 10
+    months:
+      none: 3
+      regional: 10
+      national: 15
+      far_fetched: 13
+    years:
+      none: 2
+      regional: 7
+      national: 17
+      far_fetched: 16
+  GOV:
+    hours:
+      none: 6
+      regional: 7
+      national: 5
+      far_fetched: 3
+    days:
+      none: 2
+      regional: 3
+      national: 2
+      far_fetched: 2
+    weeks:
+      none: 3
+      regional: 9
+      national: 7
+      far_fetched: 6
+    months:
+      none: 3
+      regional: 10
+      national: 15
+      far_fetched: 13
+    years:
+      none: 2
+      regional: 10
+      national: 24
+      far_fetched: 23
+  EDU:
+    hours:
+      none: 0
+      regional: 0
+      national: 0
+      far_fetched: 0
+    days:
+      none: 2
+      regional: 3
+      national: 2
+      far_fetched: 2
+    weeks:
+      none: 2
+      regional: 6
+      national: 5
+      far_fetched: 4
+    months:
+      none: 2
+      regional: 8
+      national: 12
+      far_fetched: 10
+    years:
+      none: 2
+      regional: 9
+      national: 20
+      far_fetched: 20
+  LIF:
+    hours:
+      none: 16
+      regional: 18
+      national: 10
+      far_fetched: 8
+    days:
+      none: 8
+      regional: 14
+      national: 8
+      far_fetched: 6
+    weeks:
+      none: 4
+      regional: 11
+      national: 10
+      far_fetched: 8
+    months:
+      none: 2
+      regional: 8
+      national: 12
+      far_fetched: 10
+    years:
+      none: 2
+      regional: 7
+      national: 17
+      far_fetched: 16
+  ADM:
+    hours:
+      none: 6
+      regional: 7
+      national: 5
+      far_fetched: 3
+    days:
+      none: 8
+      regional: 14
+      national: 8
+      far_fetched: 6
+    weeks:
+      none: 5
+      regional: 14
+      national: 12
+      far_fetched: 10
+    months:
+      none: 2
+      regional: 8
+      national: 12
+      far_fetched: 10
+    years:
+      none: 1
+      regional: 5
+      national: 10
+      far_fetched: 10
+  ANI:
+    hours:
+      none: 9
+      regional: 11
+      national: 6
+      far_fetched: 5
+    days:
+      none: 6
+      regional: 10
+      national: 6
+      far_fetched: 5
+    weeks:
+      none: 3
+      regional: 9
+      national: 7
+      far_fetched: 6
+    months:
+      none: 2
+      regional: 6
+      national: 9
+      far_fetched: 7
+    years:
+      none: 1
+      regional: 4
+      national: 10
+      far_fetched: 10
+  SCI:
+    hours:
+      none: 6
+      regional: 7
+      national: 5
+      far_fetched: 3
+    days:
+      none: 4
+      regional: 7
+      national: 4
+      far_fetched: 3
+    weeks:
+      none: 3
+      regional: 9
+      national: 7
+      far_fetched: 6
+    months:
+      none: 2
+      regional: 8
+      national: 12
+      far_fetched: 10
+    years:
+      none: 2
+      regional: 7
+      national: 17
+      far_fetched: 16

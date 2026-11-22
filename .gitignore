@@ -1,0 +1,9 @@
+# Data is not kept in git. It lives in object storage and is pinned by data.lock.json; see docs/DATA.md.
+/data/
+
+# generated and local
+/.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.DS_Store
