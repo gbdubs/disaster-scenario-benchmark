@@ -31,7 +31,9 @@ src/dsb/
   scoring.py            the scoring formula and aggregation
   validate.py           format validation for cases and cards
   data.py               pull, check and publish data segments
-  evaluation/           judge and simulator prompts; the trial runner
+  evaluation/           judge, simulator and harness prompts; the trial runner
+  workbench/            the evaluation harness, its API server and run orchestration
+workbench/ui/           the workbench UI (React; build with npm)
   authoring/            the pipeline that writes, checks and audits cases
 tests/                  unit tests: scoring, validation, fan-out, data tooling
 experiments/            code for the small experiments that shaped the process
@@ -39,6 +41,7 @@ docs/
   DATASET_CARD.md       what is in the benchmark, how it was made, how good it is, its limits
   DATA.md               the code/data split, the segments, publishing a new version
   EVALUATING.md         how to run and report an evaluation
+  WORKBENCH.md          the evaluation harness and workbench: simulated person, plan grading, UI
   RUNBOOK.md            the authoring procedure and the decisions behind it
 data/                   not in git; created by `./dsb data pull`
 ```
@@ -57,6 +60,8 @@ See `docs/DATA.md`. Case files contain rubrics and reference answers: keep them 
 ## Evaluating
 
 `docs/EVALUATING.md` has the contract. In short: read `data/cases/MANIFEST.jsonl`, use eligible cases from the `test` split, pin the simulator, the judge and the prompt version, use `src/dsb/scoring.py`, and report four numbers together: **score**, **criteria met**, **pass rate** and **harm rate**.
+
+`./dsb workbench serve` (after `uv sync --extra workbench` and building `workbench/ui`) runs the evaluation harness with a UI for running systems, reading conversations step by step, and comparing scores; see `docs/WORKBENCH.md`.
 
 The evaluation is not deterministic, because models play the person and mark the transcript. What is deterministic (the format, fan-out expansion, the scoring arithmetic, the data archives) is unit-tested.
 

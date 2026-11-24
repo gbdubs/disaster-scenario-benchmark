@@ -9,3 +9,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv run --group dev pytest -q
+  workbench-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: workbench/ui/package-lock.json
+      - run: npm --prefix workbench/ui ci
+      - run: npm --prefix workbench/ui run build

@@ -9,6 +9,7 @@ dependencies = ["pyyaml>=6"]
 
 [project.optional-dependencies]
 dedupe = ["numpy", "sentence-transformers>=3"]
+workbench = ["fastapi>=0.115", "uvicorn>=0.30"]
 
 [project.scripts]
 dsb = "dsb.cli:main"

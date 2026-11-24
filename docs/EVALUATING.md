@@ -56,3 +56,10 @@ And with the numbers, so that someone else can reproduce them:
 ```
 
 The real runner, wired to the tool's retrieval, maps and calculator, is not in this repository yet.
+
+## The workbench
+
+`./dsb workbench serve` runs the evaluation harness with a UI: a simulated person whose comprehension is modelled turn by
+turn, grading of both the transcript and the plan the person comes away with, runs across many systems and repeats, judge
+agreement, and calibration against human plans. Any role can be played by any model endpoint, local or hosted. See
+`docs/WORKBENCH.md`.
