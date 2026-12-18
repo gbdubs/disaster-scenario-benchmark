@@ -587,3 +587,49 @@ def test_batch_judging_verifies_every_finding_in_the_same_wave(batch_env):
     assert waves == [1, 2, 3, 4]                                # not one wave per finding
     per_wave = {r["wave"]: r["n"] for r in store.q("SELECT wave, COUNT(*) AS n FROM batch_requests WHERE run_id=? GROUP BY wave", (rid,))}
     assert per_wave[2] == 2 and per_wave[3] == 2                # both findings' first votes, then both second votes
+
+
+def test_breakdown_weights_cases_once_and_exports_intervals():
+    def result(case, score):
+        marks = dict(score=score, criteria_met=score, passed=score, any_harm=0, serious_harm=0,
+                     unlisted_harm=1 - score)
+        return dict(system="A", case=case, difficulty="trap", transcript=marks, plan=marks)
+
+    rows = [result("one", 1)] + [result("fanout", 0)] * 8
+    live = metrics.breakdown(rows, "difficulty")["A"]["trap"]
+    assert live["transcript"]["mean"] == live["plan"]["mean"] == 0.5
+    assert live["transcript"]["cases"] == 2 and live["transcript"]["n"] == 9
+    assert "score_ci95" not in live["transcript"]
+    full = metrics.breakdown(rows, "difficulty", include_ci=True)["A"]["trap"]["transcript"]
+    assert full["score_ci95"] == (0, 1)
+    assert full["pass_rate"] == full["criteria_met"] == full["unlisted_harm_rate"] == 0.5
+
+
+def test_metrics_export_has_only_aggregate_primary_results(env, monkeypatch):
+    store, _, fm = env
+    monkeypatch.setattr(cases, "manifest_by_id", lambda: {
+        fm["id"]: dict(split="dev", eligible=True, timescale="days", difficulty="trap", severity="low",
+                       title="private title")})
+    config = {"roles": {"judges": ["one", "two"]}, "systems": ["A"], "versions": runner.current_versions(),
+              "repeats": 2, "snapshot": {"system_prompt": "private prompt"}}
+    rid = store.create_run("private name", config)
+    for rep in range(2):
+        cid = store.insert("conversations", {"run_id": rid, "system_id": "A", "case_id": fm["id"],
+                                             "rep": rep, "status": "played"})
+        with pytest.raises(ValueError, match="Finish"):
+            metrics.transcript_report(store, store.run(rid))
+        store.update("conversations", cid, {"status": "done"})
+        with pytest.raises(ValueError, match="primary"):
+            metrics.transcript_report(store, store.run(rid))
+        for judge, score in [("one", 1), ("two", 0), ("extra", -1)]:
+            store.put_judgment({"conversation_id": cid, "judge_id": judge, "kind": "transcript",
+                                "status": "done", "score": score, "criteria_met": score, "passed": score == 1,
+                                "acceptance": "pass" if score == 1 else "fail", "any_harm": 0, "serious_harm": 0,
+                                "unlisted_harm": 0, "raw": {"note": "private quotation"}})
+    report = metrics.transcript_report(store, store.run(rid))
+    assert report["splits"] == ["dev"] and report["all_eligible"]
+    assert report["systems"]["A"]["score"] == report["systems"]["A"]["pass_rate"] == 0.5
+    assert report["breakdowns"]["timescale"]["A"]["days"]["transcript"]["score_ci95"] == (None, None)
+    assert report["agreement"][0]["acceptance_same"] == 0
+    for forbidden in ("private", fm["id"], "pairs", "extra", "conversation_id"):
+        assert forbidden not in json.dumps(report)

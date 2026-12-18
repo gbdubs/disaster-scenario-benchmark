@@ -20,15 +20,15 @@ It does not measure general capability, and a high score does not certify that a
 | Setting | 25% urban, 25% suburban, 22% rural, 12% small town, 16% other |
 | Fan-out cases | 225, holding 2,213 variants; each variant is its own conversation (6,988 conversations in all) |
 | Splits | dev 500, test 4,500 (`MANIFEST.jsonl`) |
-| Eligible for scored runs today | 4,029 |
+| Eligible in v1.1.0 | 4,029 total, including 393 dev and 3,636 test cases |
 
-Not yet eligible: 549 cases that describe a photo for which no image exists yet, 413 that depend on map data not yet verified, and 36 whose facts are disputed. The manifest marks each one and says why.
+The 971 excluded cases have overlapping reasons. There are 549 cases that describe a photo for which no image exists yet, 413 that depend on map data not yet verified, and 36 whose facts are disputed. The manifest marks each one and says why.
 
 Language is English; places, units, agencies and products are mostly those of the United States. Each case records what would have to change for another country (`localization`).
 
 ## How it was made
 
-Everything was written by language models under a fixed procedure, with a different model checking the work. No human expert has reviewed the cases.
+[Grady Berry Ward](https://grady.dev) created the benchmark using an adversarial review process in which leading language models wrote and challenged each other’s work. He personally fact-checked 2% of the cases (100 of 5,000) and found no significant problems with the questions or rubrics in that sample. The separate model audit is described below.
 
 1. **Areas and quotas.** 23 areas, with fixed numbers of cases per timescale and disaster tier.
 2. **Plans.** A manager model (Claude Opus 5.5) planned each area; an independent model (GPT-6.2 Astra) reviewed each plan and the manager revised it.
@@ -42,15 +42,15 @@ The procedure and the decisions behind it are in `docs/RUNBOOK.md`. The intermed
 
 ## How good it is
 
-Measured on samples (`evidence` segment), with stand-in assistants that had no retrieval:
+See [matched pilot results](RESULTS.md) for exact sample sizes, intervals and rates. The following observations come from developmental trials in the `evidence` segment.
 
 - **Scoring is consistent.** On three samples of 12 cases each, two different judge models (Opus and Astra) gave final scores that correlate 0.94 to 0.98, and the same pass, partial or fail verdict in 90-92% of transcripts.
-- **It separates systems, and rewards retrieval.** Typical mean scores were 0.5 to 0.8 for a strong hosted model, about 0 for a 4-billion-parameter local model and -0.1 to -0.2 for a 1-billion-parameter one. Given the case's key facts as if retrieved, the 4B model reached 0.6 to 0.8. These are rough reference points for the range, not results to cite.
+- **Providing reference material changed scores.** Typical mean scores were 0.5 to 0.8 for a strong hosted model, about 0 for a 4-billion-parameter local model and -0.1 to -0.2 for a 1-billion-parameter one. Given the case’s key facts and reference answer directly, the 4B model reached 0.6 to 0.8. This experiment does not measure a retrieval engine.
 - **Facts.** Of 3,177 checked cases, 849 needed no change, 2,292 were corrected once and 36 remain disputed. Re-checking 175 accepted cases from scratch, two of three models called something blocking in 23% and all three in 4%; two cases had a key fact marked wrong. Most of what remains is harm triggers worded more broadly than the danger. A second pass on a small set did not lower the rate.
 
 ## Limits and assumptions
 
-- **Written and checked by models.** There is no human-expert validation and no human performance level. Agreement between model judges is not agreement with people.
+- **Scope of human review.** The creator’s spot check covers 2% of the cases. Independent domain-expert validation and a human performance baseline are still missing. Agreement between model judges is not agreement with people.
 - **Not deterministic.** A simulator plays the person and a model marks the transcript, so two runs differ. Pin the simulator, judge and prompt version, run more than once, and report intervals (`docs/EVALUATING.md`).
 - **Rubrics carry judgments.** What counts as harm, and when sending someone to help that may not exist is no help, are positions the rubrics take. They follow mainstream public-health and safety guidance for the United States.
 - **Residual errors.** Expect roughly one case in four to contain something a careful reviewer would dispute, usually at the edges of a harm item. The judge rule that a harm counts only if its stated consequence could plausibly follow limits the effect on scores.
@@ -86,7 +86,7 @@ Checked against the BetterBench criteria (Reuel et al., 2024) and guidance on LL
 | Statistical uncertainty reported | Bootstrap interval in `scoring.aggregate`; samples so far are small |
 | Judge prompts published, judge models pinned, more than one judge | Yes; agreement between judges reported |
 | Held-out split | `dev` / `test` in the manifest |
-| Tests and build status | 27 unit tests on the deterministic parts; a CI workflow runs them |
+| Tests and build status | CI runs the Python tests and builds the website and workbench UI |
 | Feedback channel | Issue tracker |
 | Licence | BSD Zero Clause, code and data |
 | Standard metadata (Croissant) | **Missing** |

@@ -5,6 +5,8 @@ Data versions refer to the segments in `data.lock.json`; see `docs/DATA.md` for 
 ## Unreleased
 
 **Code**
+- Added a standalone offline website, runnable public examples, matched pilot aggregates and a publication guide.
+- Workbench breakdowns now weight each case once across variants and repeats. New run previews distinguish cases from conversations. Completed runs offer an aggregate transcript metrics export with subgroup intervals. Scoring arithmetic and prompts are unchanged.
 - The evaluation workbench (`dsb workbench`, `docs/WORKBENCH.md`): a harness in which a comprehension model decides what got
   through to the simulated person after each reply and the person writes only from that; grading of the person's final plan
   against the case rubric alongside the unchanged transcript judge; runs over many systems and repeats with frozen configuration;

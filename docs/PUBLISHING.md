@@ -1,0 +1,27 @@
+# Publishing the benchmark
+
+## Build and review the offline website
+
+From the repository root, use [uv](https://docs.astral.sh/uv/) with Python 3.11 or 3.12.
+
+```sh
+uv run --group dev pytest -q
+uv run python examples/score.py
+uv run python -m website.build
+```
+
+Open `build/site/index.html` locally or serve that folder with `python3 -m http.server 8000 --bind 127.0.0.1 --directory build/site`. Keep `index.html`, `run.html` and `about.html` together. Each page embeds its own assets and works offline. The build needs no cloud credentials, models, Node or private case files. A custom home page path may follow `website.build`. The guide and About page are written beside it.
+
+- Edit the [shared layout](../website/layout.html), [home page](../website/index.html), [Run guide](../website/run.html), [About page](../website/about.html), [styles](../website/style.css) and [interactions](../website/site.js) in source. The template uses Python string substitution. The landscape is an original illustration. To revise the lake house, edit [cabin.svg](../website/assets/cabin.svg), then run `uv run website/landscape.py` to render it into `range.webp` with the foreground trees and paper texture. The regular site build uses the checked-in image.
+- Edit [the public examples](../examples/walkthroughs.json) independently of the benchmark. Their dialogue and judge marks are fictional. The [example adapter](../examples/score.py) passes each judgment to the real scorer during the build.
+- Refresh [topic counts](../website/topic_counts.json) with `uv run python scripts/topic_counts.py` after pulling pinned cases. Counts cover all manifest rows, including ineligible cases, once per case. The [public scenario previews](../examples/scenarios.yaml) are independent illustrations. Maintain one per populated cell, with a question, hidden context, pass condition, weighted criteria and potential harm. Keep private case material out of these previews.
+- Review the manifest totals, eligible splits and conversation count against the Run guide, dataset card and README. The build checks the case version against the lock. [Archived trials](RESULTS.md) are maintained separately and do not feed the site.
+- Open the site offline. Check all four interactions, scoring details, topic expansion and collapse, scenario dialogs (including keyboard dismissal), mobile navigation between pages and the guide’s copy buttons. Only outbound links require connectivity.
+
+## Before release
+
+1. Confirm the intended audience for the repository and the data archives separately. The GitHub links assume the changes are on `main` and the audience can read that repository. If it stays private, supply a public contact or access route before launching to outside readers. The 0BSD license does not grant bucket access.
+2. For a new result, follow [the evaluation protocol](EVALUATING.md). Include the code commit, exact version and scope. Keep the aggregate metrics and method description together. Review any identifiers for private information.
+3. Check that only intended source and public aggregates are tracked. Keep archives, case text, transcripts, model calls, raw exports, local databases, generated prompts and credentials out of the release. Check repository history separately before making an existing private repository public.
+4. Publish **only the three generated HTML files** to the same directory on a static host, or zip them together as an offline release asset. The tests workflow builds a downloadable `benchmark-site` artifact. It does not deploy. Never serve the repository root or the workbench as the public site.
+5. Verify the published site with an account that has the intended reader’s access. Test the repository, issue tracker, guide and source links. Announce data availability and any restrictions explicitly.

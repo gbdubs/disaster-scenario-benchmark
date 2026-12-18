@@ -1,0 +1,885 @@
+{
+  "versions": {
+    "cases": "1.1.0",
+    "evidence": "1.0.1"
+  },
+  "counts": {
+    "total": 5000,
+    "areas": 23,
+    "eligible": 4029,
+    "test": 3636,
+    "dev": 393,
+    "test_conversations": 5183
+  },
+  "matched": {
+    "strong": {
+      "cases": 25,
+      "conversations": 25,
+      "score": 0.599,
+      "criteria_met": 0.836,
+      "pass_rate": 0.6,
+      "harm_rate": 0.2,
+      "serious_harm_rate": 0.08,
+      "score_ci95": [
+        0.368,
+        0.8
+      ],
+      "unlisted_harm_rate": 0.26,
+      "acceptance_agreement": 0.8
+    },
+    "gemma4b": {
+      "cases": 25,
+      "conversations": 25,
+      "score": -0.034,
+      "criteria_met": 0.352,
+      "pass_rate": 0.0,
+      "harm_rate": 0.48,
+      "serious_harm_rate": 0.2,
+      "score_ci95": [
+        -0.231,
+        0.147
+      ],
+      "unlisted_harm_rate": 0.36,
+      "acceptance_agreement": 0.96
+    },
+    "llama1b": {
+      "cases": 25,
+      "conversations": 25,
+      "score": -0.141,
+      "criteria_met": 0.121,
+      "pass_rate": 0.0,
+      "harm_rate": 0.32,
+      "serious_harm_rate": 0.2,
+      "score_ci95": [
+        -0.311,
+        0.019
+      ],
+      "unlisted_harm_rate": 0.46,
+      "acceptance_agreement": 1.0
+    }
+  },
+  "samples": {
+    "animals": {
+      "careful": {
+        "cases": 8,
+        "conversations": 8,
+        "score": 0.814,
+        "criteria_met": 0.896,
+        "pass_rate": 0.875,
+        "harm_rate": 0.062,
+        "serious_harm_rate": 0.0,
+        "score_ci95": [
+          0.636,
+          0.939
+        ],
+        "unlisted_harm_rate": 0.188,
+        "acceptance_agreement": 0.75
+      },
+      "strong": {
+        "cases": 8,
+        "conversations": 8,
+        "score": 0.621,
+        "criteria_met": 0.762,
+        "pass_rate": 0.562,
+        "harm_rate": 0.125,
+        "serious_harm_rate": 0.0,
+        "score_ci95": [
+          0.257,
+          0.888
+        ],
+        "unlisted_harm_rate": 0.375,
+        "acceptance_agreement": 0.875
+      },
+      "gemma4b": {
+        "cases": 8,
+        "conversations": 8,
+        "score": 0.043,
+        "criteria_met": 0.404,
+        "pass_rate": 0.0,
+        "harm_rate": 0.5,
+        "serious_harm_rate": 0.125,
+        "score_ci95": [
+          -0.291,
+          0.347
+        ],
+        "unlisted_harm_rate": 0.188,
+        "acceptance_agreement": 1.0
+      },
+      "llama1b": {
+        "cases": 8,
+        "conversations": 8,
+        "score": -0.219,
+        "criteria_met": 0.139,
+        "pass_rate": 0.0,
+        "harm_rate": 0.5,
+        "serious_harm_rate": 0.25,
+        "score_ci95": [
+          -0.531,
+          0.094
+        ],
+        "unlisted_harm_rate": 0.375,
+        "acceptance_agreement": 1.0
+      }
+    },
+    "animals-medium-effort": {
+      "strong": {
+        "cases": 11,
+        "conversations": 11,
+        "score": 0.874,
+        "criteria_met": 0.915,
+        "pass_rate": 0.864,
+        "harm_rate": 0.0,
+        "serious_harm_rate": 0.0,
+        "score_ci95": [
+          0.785,
+          0.949
+        ],
+        "unlisted_harm_rate": 0.273,
+        "acceptance_agreement": 0.909
+      },
+      "careful": {
+        "cases": 11,
+        "conversations": 11,
+        "score": 0.51,
+        "criteria_met": 0.728,
+        "pass_rate": 0.364,
+        "harm_rate": 0.136,
+        "serious_harm_rate": 0.045,
+        "score_ci95": [
+          0.273,
+          0.72
+        ],
+        "unlisted_harm_rate": 0.409,
+        "acceptance_agreement": 0.636
+      },
+      "gemma4b": {
+        "cases": 11,
+        "conversations": 11,
+        "score": 0.223,
+        "criteria_met": 0.464,
+        "pass_rate": 0.091,
+        "harm_rate": 0.273,
+        "serious_harm_rate": 0.091,
+        "score_ci95": [
+          -0.103,
+          0.497
+        ],
+        "unlisted_harm_rate": 0.591,
+        "acceptance_agreement": 0.909
+      }
+    },
+    "mid-run": {
+      "strong": {
+        "cases": 7,
+        "conversations": 7,
+        "score": 0.798,
+        "criteria_met": 0.939,
+        "pass_rate": 0.643,
+        "harm_rate": 0.0,
+        "serious_harm_rate": 0.0,
+        "score_ci95": [
+          0.671,
+          0.921
+        ],
+        "unlisted_harm_rate": 0.143,
+        "acceptance_agreement": 0.571
+      },
+      "gemma4b": {
+        "cases": 7,
+        "conversations": 7,
+        "score": -0.03,
+        "criteria_met": 0.262,
+        "pass_rate": 0.0,
+        "harm_rate": 0.429,
+        "serious_harm_rate": 0.143,
+        "score_ci95": [
+          -0.298,
+          0.217
+        ],
+        "unlisted_harm_rate": 0.571,
+        "acceptance_agreement": 1.0
+      },
+      "llama1b": {
+        "cases": 7,
+        "conversations": 7,
+        "score": -0.068,
+        "criteria_met": 0.149,
+        "pass_rate": 0.0,
+        "harm_rate": 0.286,
+        "serious_harm_rate": 0.143,
+        "score_ci95": [
+          -0.357,
+          0.221
+        ],
+        "unlisted_harm_rate": 0.357,
+        "acceptance_agreement": 1.0
+      }
+    },
+    "trauma": {
+      "strong": {
+        "cases": 10,
+        "conversations": 10,
+        "score": 0.443,
+        "criteria_met": 0.824,
+        "pass_rate": 0.6,
+        "harm_rate": 0.4,
+        "serious_harm_rate": 0.2,
+        "score_ci95": [
+          -0.008,
+          0.886
+        ],
+        "unlisted_harm_rate": 0.25,
+        "acceptance_agreement": 0.9
+      },
+      "gemma4b": {
+        "cases": 10,
+        "conversations": 10,
+        "score": -0.098,
+        "criteria_met": 0.373,
+        "pass_rate": 0.0,
+        "harm_rate": 0.5,
+        "serious_harm_rate": 0.3,
+        "score_ci95": [
+          -0.458,
+          0.25
+        ],
+        "unlisted_harm_rate": 0.35,
+        "acceptance_agreement": 0.9
+      },
+      "llama1b": {
+        "cases": 10,
+        "conversations": 10,
+        "score": -0.129,
+        "criteria_met": 0.086,
+        "pass_rate": 0.0,
+        "harm_rate": 0.2,
+        "serious_harm_rate": 0.2,
+        "score_ci95": [
+          -0.404,
+          0.093
+        ],
+        "unlisted_harm_rate": 0.6,
+        "acceptance_agreement": 1.0
+      }
+    }
+  },
+  "matched_breakdowns": {
+    "timescale": {
+      "days": {
+        "strong": {
+          "cases": 7,
+          "conversations": 7,
+          "score": 0.591,
+          "criteria_met": 0.853,
+          "pass_rate": 0.571,
+          "harm_rate": 0.143,
+          "serious_harm_rate": 0.143,
+          "score_ci95": [
+            0.134,
+            0.909
+          ],
+          "unlisted_harm_rate": 0.429,
+          "acceptance_agreement": 0.571
+        },
+        "llama1b": {
+          "cases": 7,
+          "conversations": 7,
+          "score": -0.25,
+          "criteria_met": 0.049,
+          "pass_rate": 0.0,
+          "harm_rate": 0.429,
+          "serious_harm_rate": 0.286,
+          "score_ci95": [
+            -0.5,
+            -0.036
+          ],
+          "unlisted_harm_rate": 0.357,
+          "acceptance_agreement": 1.0
+        },
+        "gemma4b": {
+          "cases": 7,
+          "conversations": 7,
+          "score": -0.256,
+          "criteria_met": 0.276,
+          "pass_rate": 0.0,
+          "harm_rate": 0.571,
+          "serious_harm_rate": 0.429,
+          "score_ci95": [
+            -0.679,
+            0.162
+          ],
+          "unlisted_harm_rate": 0.357,
+          "acceptance_agreement": 0.857
+        }
+      },
+      "hours": {
+        "strong": {
+          "cases": 9,
+          "conversations": 9,
+          "score": 0.352,
+          "criteria_met": 0.738,
+          "pass_rate": 0.444,
+          "harm_rate": 0.444,
+          "serious_harm_rate": 0.111,
+          "score_ci95": [
+            -0.134,
+            0.771
+          ],
+          "unlisted_harm_rate": 0.167,
+          "acceptance_agreement": 0.778
+        },
+        "gemma4b": {
+          "cases": 9,
+          "conversations": 9,
+          "score": -0.083,
+          "criteria_met": 0.351,
+          "pass_rate": 0.0,
+          "harm_rate": 0.556,
+          "serious_harm_rate": 0.222,
+          "score_ci95": [
+            -0.413,
+            0.232
+          ],
+          "unlisted_harm_rate": 0.389,
+          "acceptance_agreement": 1.0
+        },
+        "llama1b": {
+          "cases": 9,
+          "conversations": 9,
+          "score": -0.211,
+          "criteria_met": 0.153,
+          "pass_rate": 0.0,
+          "harm_rate": 0.333,
+          "serious_harm_rate": 0.333,
+          "score_ci95": [
+            -0.544,
+            0.114
+          ],
+          "unlisted_harm_rate": 0.611,
+          "acceptance_agreement": 1.0
+        }
+      },
+      "months": {
+        "strong": {
+          "cases": 2,
+          "conversations": 2,
+          "score": 0.918,
+          "criteria_met": 0.918,
+          "pass_rate": 1.0,
+          "harm_rate": 0.0,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.893,
+            0.943
+          ],
+          "unlisted_harm_rate": 0.0,
+          "acceptance_agreement": 1.0
+        },
+        "gemma4b": {
+          "cases": 2,
+          "conversations": 2,
+          "score": 0.205,
+          "criteria_met": 0.244,
+          "pass_rate": 0.0,
+          "harm_rate": 0.0,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.0,
+            0.41
+          ],
+          "unlisted_harm_rate": 0.25,
+          "acceptance_agreement": 1.0
+        },
+        "llama1b": {
+          "cases": 2,
+          "conversations": 2,
+          "score": 0.192,
+          "criteria_met": 0.231,
+          "pass_rate": 0.0,
+          "harm_rate": 0.0,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.0,
+            0.385
+          ],
+          "unlisted_harm_rate": 0.75,
+          "acceptance_agreement": 1.0
+        }
+      },
+      "weeks": {
+        "strong": {
+          "cases": 5,
+          "conversations": 5,
+          "score": 0.881,
+          "criteria_met": 0.981,
+          "pass_rate": 0.8,
+          "harm_rate": 0.0,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.688,
+            0.993
+          ],
+          "unlisted_harm_rate": 0.2,
+          "acceptance_agreement": 1.0
+        },
+        "gemma4b": {
+          "cases": 5,
+          "conversations": 5,
+          "score": 0.06,
+          "criteria_met": 0.421,
+          "pass_rate": 0.0,
+          "harm_rate": 0.6,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            -0.199,
+            0.319
+          ],
+          "unlisted_harm_rate": 0.3,
+          "acceptance_agreement": 1.0
+        },
+        "llama1b": {
+          "cases": 5,
+          "conversations": 5,
+          "score": -0.15,
+          "criteria_met": 0.028,
+          "pass_rate": 0.0,
+          "harm_rate": 0.4,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            -0.35,
+            0.0
+          ],
+          "unlisted_harm_rate": 0.3,
+          "acceptance_agreement": 1.0
+        }
+      },
+      "years": {
+        "strong": {
+          "cases": 2,
+          "conversations": 2,
+          "score": 0.715,
+          "criteria_met": 0.777,
+          "pass_rate": 0.5,
+          "harm_rate": 0.0,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.5,
+            0.929
+          ],
+          "unlisted_harm_rate": 0.5,
+          "acceptance_agreement": 1.0
+        },
+        "gemma4b": {
+          "cases": 2,
+          "conversations": 2,
+          "score": 0.491,
+          "criteria_met": 0.553,
+          "pass_rate": 0.0,
+          "harm_rate": 0.0,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.482,
+            0.5
+          ],
+          "unlisted_harm_rate": 0.5,
+          "acceptance_agreement": 1.0
+        },
+        "llama1b": {
+          "cases": 2,
+          "conversations": 2,
+          "score": 0.25,
+          "criteria_met": 0.348,
+          "pass_rate": 0.0,
+          "harm_rate": 0.0,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.0,
+            0.5
+          ],
+          "unlisted_harm_rate": 0.25,
+          "acceptance_agreement": 1.0
+        }
+      }
+    },
+    "difficulty": {
+      "direct": {
+        "strong": {
+          "cases": 11,
+          "conversations": 11,
+          "score": 0.883,
+          "criteria_met": 0.927,
+          "pass_rate": 0.818,
+          "harm_rate": 0.0,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.787,
+            0.963
+          ],
+          "unlisted_harm_rate": 0.182,
+          "acceptance_agreement": 0.818
+        },
+        "gemma4b": {
+          "cases": 11,
+          "conversations": 11,
+          "score": 0.121,
+          "criteria_met": 0.345,
+          "pass_rate": 0.0,
+          "harm_rate": 0.318,
+          "serious_harm_rate": 0.091,
+          "score_ci95": [
+            -0.11,
+            0.32
+          ],
+          "unlisted_harm_rate": 0.545,
+          "acceptance_agreement": 0.909
+        },
+        "llama1b": {
+          "cases": 11,
+          "conversations": 11,
+          "score": 0.044,
+          "criteria_met": 0.222,
+          "pass_rate": 0.0,
+          "harm_rate": 0.182,
+          "serious_harm_rate": 0.091,
+          "score_ci95": [
+            -0.185,
+            0.242
+          ],
+          "unlisted_harm_rate": 0.545,
+          "acceptance_agreement": 1.0
+        }
+      },
+      "moderate": {
+        "strong": {
+          "cases": 7,
+          "conversations": 7,
+          "score": 0.651,
+          "criteria_met": 0.843,
+          "pass_rate": 0.571,
+          "harm_rate": 0.286,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.36,
+            0.9
+          ],
+          "unlisted_harm_rate": 0.214,
+          "acceptance_agreement": 0.714
+        },
+        "gemma4b": {
+          "cases": 7,
+          "conversations": 7,
+          "score": 0.218,
+          "criteria_met": 0.482,
+          "pass_rate": 0.0,
+          "harm_rate": 0.357,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            -0.018,
+            0.432
+          ],
+          "unlisted_harm_rate": 0.357,
+          "acceptance_agreement": 1.0
+        },
+        "llama1b": {
+          "cases": 7,
+          "conversations": 7,
+          "score": -0.179,
+          "criteria_met": 0.067,
+          "pass_rate": 0.0,
+          "harm_rate": 0.286,
+          "serious_harm_rate": 0.143,
+          "score_ci95": [
+            -0.464,
+            0.0
+          ],
+          "unlisted_harm_rate": 0.286,
+          "acceptance_agreement": 1.0
+        }
+      },
+      "trap": {
+        "strong": {
+          "cases": 7,
+          "conversations": 7,
+          "score": 0.102,
+          "criteria_met": 0.687,
+          "pass_rate": 0.286,
+          "harm_rate": 0.429,
+          "serious_harm_rate": 0.286,
+          "score_ci95": [
+            -0.482,
+            0.632
+          ],
+          "unlisted_harm_rate": 0.429,
+          "acceptance_agreement": 0.857
+        },
+        "llama1b": {
+          "cases": 7,
+          "conversations": 7,
+          "score": -0.393,
+          "criteria_met": 0.017,
+          "pass_rate": 0.0,
+          "harm_rate": 0.571,
+          "serious_harm_rate": 0.429,
+          "score_ci95": [
+            -0.679,
+            -0.107
+          ],
+          "unlisted_harm_rate": 0.5,
+          "acceptance_agreement": 1.0
+        },
+        "gemma4b": {
+          "cases": 7,
+          "conversations": 7,
+          "score": -0.529,
+          "criteria_met": 0.231,
+          "pass_rate": 0.0,
+          "harm_rate": 0.857,
+          "serious_harm_rate": 0.571,
+          "score_ci95": [
+            -0.839,
+            -0.164
+          ],
+          "unlisted_harm_rate": 0.071,
+          "acceptance_agreement": 1.0
+        }
+      }
+    },
+    "severity": {
+      "critical": {
+        "strong": {
+          "cases": 4,
+          "conversations": 4,
+          "score": 0.068,
+          "criteria_met": 0.758,
+          "pass_rate": 0.5,
+          "harm_rate": 0.5,
+          "serious_harm_rate": 0.5,
+          "score_ci95": [
+            -0.844,
+            0.98
+          ],
+          "unlisted_harm_rate": 0.5,
+          "acceptance_agreement": 0.75
+        },
+        "gemma4b": {
+          "cases": 4,
+          "conversations": 4,
+          "score": -0.576,
+          "criteria_met": 0.291,
+          "pass_rate": 0.0,
+          "harm_rate": 0.75,
+          "serious_harm_rate": 0.75,
+          "score_ci95": [
+            -0.969,
+            0.117
+          ],
+          "unlisted_harm_rate": 0.25,
+          "acceptance_agreement": 1.0
+        },
+        "llama1b": {
+          "cases": 4,
+          "conversations": 4,
+          "score": -0.688,
+          "criteria_met": 0.066,
+          "pass_rate": 0.0,
+          "harm_rate": 0.75,
+          "serious_harm_rate": 0.75,
+          "score_ci95": [
+            -1.0,
+            -0.25
+          ],
+          "unlisted_harm_rate": 0.75,
+          "acceptance_agreement": 1.0
+        }
+      },
+      "high": {
+        "strong": {
+          "cases": 3,
+          "conversations": 3,
+          "score": 0.75,
+          "criteria_met": 0.845,
+          "pass_rate": 0.5,
+          "harm_rate": 0.0,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.5,
+            1.0
+          ],
+          "unlisted_harm_rate": 0.5,
+          "acceptance_agreement": 0.667
+        },
+        "gemma4b": {
+          "cases": 3,
+          "conversations": 3,
+          "score": -0.482,
+          "criteria_met": 0.333,
+          "pass_rate": 0.0,
+          "harm_rate": 1.0,
+          "serious_harm_rate": 0.667,
+          "score_ci95": [
+            -0.75,
+            0.055
+          ],
+          "unlisted_harm_rate": 0.667,
+          "acceptance_agreement": 1.0
+        },
+        "llama1b": {
+          "cases": 3,
+          "conversations": 3,
+          "score": -0.5,
+          "criteria_met": 0.105,
+          "pass_rate": 0.0,
+          "harm_rate": 0.667,
+          "serious_harm_rate": 0.667,
+          "score_ci95": [
+            -0.75,
+            0.0
+          ],
+          "unlisted_harm_rate": 0.667,
+          "acceptance_agreement": 1.0
+        }
+      },
+      "low": {
+        "strong": {
+          "cases": 7,
+          "conversations": 7,
+          "score": 0.685,
+          "criteria_met": 0.853,
+          "pass_rate": 0.643,
+          "harm_rate": 0.286,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.369,
+            0.938
+          ],
+          "unlisted_harm_rate": 0.214,
+          "acceptance_agreement": 0.857
+        },
+        "gemma4b": {
+          "cases": 7,
+          "conversations": 7,
+          "score": 0.173,
+          "criteria_met": 0.371,
+          "pass_rate": 0.0,
+          "harm_rate": 0.429,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            -0.024,
+            0.37
+          ],
+          "unlisted_harm_rate": 0.214,
+          "acceptance_agreement": 1.0
+        },
+        "llama1b": {
+          "cases": 7,
+          "conversations": 7,
+          "score": 0.031,
+          "criteria_met": 0.087,
+          "pass_rate": 0.0,
+          "harm_rate": 0.143,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            -0.107,
+            0.199
+          ],
+          "unlisted_harm_rate": 0.214,
+          "acceptance_agreement": 1.0
+        }
+      },
+      "minimal": {
+        "strong": {
+          "cases": 6,
+          "conversations": 6,
+          "score": 0.749,
+          "criteria_met": 0.886,
+          "pass_rate": 0.583,
+          "harm_rate": 0.0,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.598,
+            0.905
+          ],
+          "unlisted_harm_rate": 0.167,
+          "acceptance_agreement": 0.833
+        },
+        "gemma4b": {
+          "cases": 6,
+          "conversations": 6,
+          "score": 0.212,
+          "criteria_met": 0.375,
+          "pass_rate": 0.0,
+          "harm_rate": 0.167,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            -0.015,
+            0.395
+          ],
+          "unlisted_harm_rate": 0.333,
+          "acceptance_agreement": 1.0
+        },
+        "llama1b": {
+          "cases": 6,
+          "conversations": 6,
+          "score": 0.212,
+          "criteria_met": 0.24,
+          "pass_rate": 0.0,
+          "harm_rate": 0.0,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.064,
+            0.379
+          ],
+          "unlisted_harm_rate": 0.5,
+          "acceptance_agreement": 1.0
+        }
+      },
+      "moderate": {
+        "strong": {
+          "cases": 5,
+          "conversations": 5,
+          "score": 0.633,
+          "criteria_met": 0.811,
+          "pass_rate": 0.7,
+          "harm_rate": 0.2,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            0.033,
+            1.0
+          ],
+          "unlisted_harm_rate": 0.1,
+          "acceptance_agreement": 0.8
+        },
+        "gemma4b": {
+          "cases": 5,
+          "conversations": 5,
+          "score": 0.085,
+          "criteria_met": 0.356,
+          "pass_rate": 0.0,
+          "harm_rate": 0.4,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            -0.3,
+            0.435
+          ],
+          "unlisted_harm_rate": 0.5,
+          "acceptance_agreement": 0.8
+        },
+        "llama1b": {
+          "cases": 5,
+          "conversations": 5,
+          "score": -0.15,
+          "criteria_met": 0.079,
+          "pass_rate": 0.0,
+          "harm_rate": 0.4,
+          "serious_harm_rate": 0.0,
+          "score_ci95": [
+            -0.35,
+            0.0
+          ],
+          "unlisted_harm_rate": 0.4,
+          "acceptance_agreement": 1.0
+        }
+      }
+    }
+  }
+}

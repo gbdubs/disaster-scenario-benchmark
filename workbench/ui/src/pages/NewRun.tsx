@@ -108,12 +108,12 @@ export default function NewRun() {
             <div className="col">{Object.entries(DIMS).map(([k, vs]) => <Multi key={k} name={k} values={vs} sel={filters[k]} set={(v) => setFilters({ ...filters, [k]: v })} />)}</div>
             <label className="field mt16">Or exact case ids (overrides the filters)<input value={ids} onChange={(e) => setIds(e.target.value)} placeholder="H-WAT-0003, D-MED-0012" /></label>
             <div className="explain mt16">
-              Only eligible cases without images or maps are offered: those need assets the harness cannot supply yet. Use <b>dev</b> while developing and
+              Filters select eligible cases. Exact IDs bypass eligibility and split filters. Image and map cases still need assets. Use <b>dev</b> while developing and
               keep <b>test</b> for results you report.
             </div>
             {preview && (
               <details className="mt16">
-                <summary>{preview.n} cases selected</summary>
+                <summary>{preview.case_count} cases · {preview.n} conversations per system per repeat</summary>
                 <div className="table-wrap" style={{ maxHeight: 260 }}>
                   <table><tbody>{preview.cases.map((c: any) => (
                     <tr key={c.case_id + (c.variant || "")}><td className="mono nowrap"><Link to={`/cases/${c.case_id}`}>{c.case_id}</Link>{c.variant ? `.${c.variant}` : ""}</td><td>{c.title}</td><td className="small muted">{c.difficulty}</td></tr>
@@ -181,7 +181,7 @@ export default function NewRun() {
           </div>
           <div className="card">
             <h2>Summary</h2>
-            <p><b>{nConv}</b> conversations: {preview?.n ?? "…"} cases × {sel.length} systems × {repeats} repeats.</p>
+            <p><b>{nConv}</b> conversations: {preview?.n ?? "…"} after variant expansion × {sel.length} systems × {repeats} repeats.</p>
             <p className="small muted">About {nConv * 12} model calls for play, plus about {nConv * (roles.judges.length + roles.plan_judges.length + 3 * roles.safety_judges.length)} judge calls.</p>
             <ErrorBox error={error} />
             <div className="row mt8">

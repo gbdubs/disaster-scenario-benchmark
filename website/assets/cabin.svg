@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 52" width="84" height="52">
+  <!-- Timber walls recede along the bank. -->
+  <path fill="#142f29" d="M9 46V24L25 7l52 14v22l-36 7z"/>
+  <path fill="#cca46c" d="M9 44V24L25 7l16 19v22z"/>
+  <path fill="#e2c38b" d="M10 30V24L25 8l15 18v3z"/>
+  <path fill="#805634" d="M9 29l31 1-30 .5zm0 4 31 .6-30 .6zm1 4 30 1.5-31-.6zm0 4 30 2-31-1z"/>
+  <path fill="#735939" d="M42 27l34-4v18l-34 6z"/>
+  <path fill="#493e28" d="M42 29l34-5v3l-34 5zm0 8 34-5-34 6zm0 6 34-6-32 7z"/>
+  <!-- Roof, chimney and the narrow lit edge of the gable. -->
+  <path fill="#122e28" d="M2 28 24 4l37-2 22 21-41 6-17-20L7 29Z"/>
+  <path fill="#496759" d="M24 4 61 2l20 19-37 5Z"/>
+  <path fill="#2a4b42" d="M26 5 61 3l18 17-34 5Z"/>
+  <path fill="#789183" d="M24 4 61 2 58 3.5 26 5.3ZM32 6l17 17L34 6zm11-1 15 16L45 5zm10 0 15 15L55 5z"/>
+  <path fill="#1b3931" d="M56 12V2h6v13l-4-1zM55 0h8v3h-8z"/>
+  <path fill="#b69d71" d="M56 3h2v10l-2-1z"/>
+  <path fill="#efcf93" d="M2 28 24 4l21 23-2 1L24 7 5 28Z"/>
+  <path fill="#16342c" d="M21 47V31h8v17zM12 32h6v8h-6zm20 1h6v8h-6zM21 18h7v8h-7zM46 31l8-1v9l-8 1zm15-2 7-1v8l-7 1z"/>
+  <path fill="#f2964c" d="M22 19h5v6h-5zm-9 14h4v6h-4zm20 1h4v6h-4zm14-2 6-1v7l-6 1zm15-2 5-1v6l-5 1z"/>
+  <path fill="#ffe7ab" d="M47 32h2v6h-2zm15-2h2v5h-2zM22 19h2v5h-2z"/>
+  <path fill="#102e27" d="M41 28h2v21h-2zm31-5h2v19h-2zM8 26h2v19H8z"/>
+</svg>

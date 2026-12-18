@@ -28,7 +28,8 @@ export default function RunDetail() {
           {run.notes && <div className="sub">{run.notes}</div>}
         </div>
         <div className="row">
-          <a className="btn" href={`/api/runs/${id}/export`}>Export JSON</a>
+          {notDone === 0 && <a className="btn" title="Aggregate transcript metrics from the original judges" href={`/api/runs/${id}/metrics`}>Export metrics</a>}
+          <a className="btn" title="Includes private case material" href={`/api/runs/${id}/export`}>Full export</a>
           <Status s={live ? "running" : run.status} />
           {run.status === "queued" && !live && <span className="small muted">waiting in the queue</span>}
           {live || run.status === "queued" ? <button onClick={() => act(api.post(`/api/runs/${id}/cancel`))}>{live ? "Stop" : "Remove from queue"}</button>
@@ -198,6 +199,7 @@ function Results({ rep, systems, snapshot, onPoint }: { rep: any; systems: strin
       </div>
       <MissedHarms items={rep.missed_harms || []} />
       <div className="col" style={{ gap: 16 }}>
+        <Breakdown title="By timescale" data={rep.breakdowns.timescale} order={order} keys={["hours", "days", "weeks", "months", "years"]} />
         <Breakdown title="By difficulty" data={rep.breakdowns.difficulty} order={order} keys={["direct", "moderate", "trap"]} />
         <Breakdown title="By severity" data={rep.breakdowns.severity} order={order} keys={["critical", "high", "moderate", "low", "minimal"]} />
       </div>
@@ -252,13 +254,13 @@ function Breakdown({ title, data, order, keys }: { title: string; data: any; ord
   const ks = keys.filter((k) => order.some((s) => data[s]?.[k]));
   return (
     <div className="card">
-      <div className="card-head"><h2>{title}</h2><span className="small muted">transcript / plan score, n</span></div>
+      <div className="card-head"><h2>{title}</h2><span className="small muted">transcript / plan score, cases</span></div>
       <div className="table-wrap"><table>
         <thead><tr><th>System</th>{ks.map((k) => <th key={k} className="center">{k}</th>)}</tr></thead>
         <tbody>{order.map((s) => (
           <tr key={s}><td className="small"><b>{s}</b></td>{ks.map((k) => {
             const c = data[s]?.[k];
-            return <td key={k} className="center nowrap">{c ? <><Score x={c.transcript?.mean} /> <Score x={c.plan?.mean} /> <span className="tiny muted">{c.transcript?.n}</span></> : "–"}</td>;
+            return <td key={k} className="center nowrap">{c ? <><Score x={c.transcript?.mean} /> <Score x={c.plan?.mean} /> <span className="tiny muted">{c.transcript?.cases}</span></> : "–"}</td>;
           })}</tr>
         ))}</tbody>
       </table></div>

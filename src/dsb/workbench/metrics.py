@@ -78,9 +78,16 @@ def conversation_rows(store, run_id=None, conversations=None, judges=None):
     return rows
 
 
-def _agg(rows, kind):
+def _agg(rows, kind, *, include_ci=True):
     rs = [{"case": r["case"], **{k: (r[kind][k] or 0) for k in ("score", "criteria_met", "passed", "any_harm", "serious_harm")}} for r in rows if kind in r]
-    return scoring.aggregate(rs) if rs else {"cases": 0}
+    summary = scoring.aggregate(rs, include_ci=include_ci)
+    if rs and kind == "transcript":
+        per_case = {}
+        for r in rows:
+            if kind in r:
+                per_case.setdefault(r["case"], []).append(r[kind]["unlisted_harm"])
+        summary["unlisted_harm_rate"] = _round(_mean(_mean(values) for values in per_case.values()))
+    return summary
 
 
 def summarize(rows):
@@ -151,15 +158,47 @@ def by_system(rows):
     return out
 
 
-def breakdown(rows, dim):
-    """score by system x a case dimension (difficulty, timescale, severity, area)."""
-    out = {}
+def breakdown(rows, dim, *, include_ci=False):
+    """Use the same case weighting as the overall score, even for live previews."""
+    groups = {}
     for r in rows:
-        key = r.get(dim) or "?"
         for kind in ("transcript", "plan"):
             if kind in r:
-                out.setdefault(r["system"], {}).setdefault(key, {}).setdefault(kind, []).append(r[kind]["score"])
-    return {s: {k: {kind: {"mean": round(statistics.fmean(v), 3), "n": len(v)} for kind, v in d.items()} for k, d in dd.items()} for s, dd in out.items()}
+                groups.setdefault((r["system"], r.get(dim) or "?", kind), []).append(r)
+    out = {}
+    for (system, value, kind), group in groups.items():
+        stats = _agg(group, kind, include_ci=include_ci)
+        # Preserve the workbench's original mean and conversation-count fields.
+        stats.update(mean=stats["score"], n=stats["conversations"])
+        out.setdefault(system, {}).setdefault(value, {})[kind] = stats
+    return out
+
+
+def transcript_report(store, run):
+    """Export aggregate results without prompts, case identifiers, transcripts or endpoint settings."""
+    config = run["config"]
+    judges = config["roles"]["judges"]
+    conversations = store.conversations(run["id"])
+    if not conversations or any(c["status"] != "done" for c in conversations):
+        raise ValueError("Finish all conversations before exporting metrics.")
+    manifest = cases.manifest_by_id()
+    metadata = [manifest.get(c["case_id"]) for c in conversations]
+    if not all(metadata):
+        raise ValueError("Load the matching cases manifest before exporting metrics.")
+    rows = conversation_rows(store, conversations=conversations, judges=judges)
+    if not judges or any(r.get("transcript", {}).get("n_judges") != len(judges) for r in rows):
+        raise ValueError("Each conversation needs every primary transcript judgment.")
+    for r in rows:
+        r.pop("plan", None)
+    agreement_stats = [{k: v for k, v in pair.items() if k != "pairs"} for pair in agreement(store, run["id"])
+                       if pair["kind"] == "transcript" and pair["a"] in judges and pair["b"] in judges]
+    return {
+        "versions": config["versions"], "repeats": config["repeats"], "started": run["started"],
+        "splits": sorted({m["split"] for m in metadata}), "all_eligible": all(m["eligible"] for m in metadata),
+        "judges": judges, "agreement": agreement_stats,
+        "systems": {sid: _agg([r for r in rows if r["system"] == sid], "transcript") for sid in config["systems"]},
+        "breakdowns": {d: breakdown(rows, d, include_ci=True) for d in ("difficulty", "timescale", "severity")},
+    }
 
 
 def matrix(rows):

@@ -13,10 +13,10 @@ benchmark, pull what updating needs first:
 ./dsb data pull --for update        # cases + authoring
 ```
 
-and when the work is done, publish what changed and commit the updated lock file:
+When the work is done, choose an unused version under the [versioning rules](DATA.md#publishing-a-change) and commit the updated lock file. For example, for a metadata-only change to the cases segment:
 
 ```
-./dsb data publish cases authoring --version 1.1.0 --message "what changed"
+./dsb data publish cases --version 1.1.1 --message "what changed"
 ```
 
 Checkpoint commits no longer carry data. During a long run the data is on local disk until it is published;
@@ -114,7 +114,7 @@ What the pilot showed:
 
 - Cards: all 5,000 written and deduplicated (6 near-duplicate pairs left). Tier, region, knowledge and
   clarity are on target. Severity runs high (42% high, 13% low or minimal against about 25% planned) and
-  setting runs rural (39% rural, 14% urban). See `data/authoring/data/authoring/pipeline/stats-cards.md`.
+  setting runs rural (39% rural, 14% urban). See `data/authoring/pipeline/stats-cards.md`.
 - Facts: the first fact-check of 208 cases found 57% of key facts supported, 38% imprecise, 4% wrong.
   No case passed clean. After revision, an upgrade to schema v2 and two rechecks, 203 of 208 are still
   `disputed`, with about 3.6 problems each that the checker calls blocking. Most are precision or internal

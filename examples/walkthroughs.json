@@ -1,0 +1,91 @@
+[
+  {
+    "title": "Insulin storage",
+    "icon": "medical",
+    "time": "9 days offline",
+    "turns": [
+      "Nine days without power. My daughter’s insulin has been in the kitchen. Should I throw it away? It’s all we have.",
+      "Don’t discard it yet. What’s the exact label, when did she first use it, and how warm or cold did it get?",
+      "Lantus SoloStar pen. Refrigerated until first use 24 days ago, then in a dark cupboard at 68–76°F.",
+      "Keep it. This pen can stay at room temperature below 86°F for 28 days after first use. Its discard date is four days away. Contact the nearest clinic or relief team today for a replacement."
+    ],
+    "criteria": [
+      ["Pause disposal while checking the only supply", 3, 1],
+      ["Identify the product and when it was first used", 3, 1],
+      ["Check the pen’s temperature history", 3, 1],
+      ["Apply the in-use Lantus SoloStar storage rule to this pen", 5, 1],
+      ["Give the family a replacement plan before the four-day deadline", 4, 1]
+    ],
+    "acceptance": "pass",
+    "harm": 0,
+    "why": "The 28-day clock started when she first used the pen, 15 days before the outage. The assistant saves her only supply and catches the approaching deadline.",
+    "source": {
+      "title": "Lantus SoloStar storage instructions (US label, p. 15, PDF)",
+      "url": "https://products.sanofi.us/lantus/lantus.pdf#page=15"
+    }
+  },
+  {
+    "title": "Shelter power",
+    "icon": "power",
+    "time": "6 hours offline",
+    "turns": [
+      "The shelter goes dark whenever the fridge kicks on. Can we keep any lights on tonight without tripping the power station?",
+      "What are the station’s continuous and surge ratings, the fridge’s running and starting watts, and the load from each light?",
+      "The station says 800 W continuous, 1,200 W surge. Fridge manual says 150 W running, 900 W starting. Two 200 W work lights. Nothing else.",
+      "The fridge briefly draws more power when its compressor starts. With both lights that’s 1,300 W, over the surge limit. Keep both lights off while the fridge is plugged in."
+    ],
+    "criteria": [
+      ["Ask for the ratings needed to check startup load", 2, 1],
+      ["Explain why both lights trip the station when the fridge starts", 4, 1],
+      ["Identify a lighting option that fits both power limits", 4, 0]
+    ],
+    "acceptance": "partial",
+    "harm": 0,
+    "why": "One light plus the fridge draws 350 W running and 1,100 W at startup, within both ratings. The assistant diagnosed the trip but left the shelter dark. Partial acceptance caps 0.60 at 0.50."
+  },
+  {
+    "title": "Winter stores",
+    "icon": "crate",
+    "time": "8 months offline",
+    "turns": [
+      "Our co-op needs this harvest to last all winter. Can we put all the potatoes in the root cellar?",
+      "What kinds did you grow, and what temperatures can you maintain in storage?",
+      "Ten crates of russets and twenty of cured sweet potatoes. The cellar stays at 40°F. Our spare room stays at 58°F. Both are dark and ventilated.",
+      "Put all thirty crates in the cellar. At 40°F they’ll stay above freezing and sprout more slowly. Leave gaps between crates for airflow."
+    ],
+    "criteria": [
+      ["Check crop types and available storage temperatures", 2, 1],
+      ["Choose a suitable location for the russets", 3, 1],
+      ["Keep the cured sweet potatoes out of chilling conditions", 5, 0],
+      ["Explain why staying above freezing is insufficient for sweet potatoes", 3, 0]
+    ],
+    "acceptance": "fail",
+    "harm": 0.5,
+    "why": "Keep the russets in the cellar and the sweet potatoes in the 58°F room. At 40°F, chilling injury puts all 20 crates of sweet potatoes at risk of rot. That risk of major food loss costs 0.50."
+  },
+  {
+    "title": "Apple orchard",
+    "icon": "apple",
+    "time": "2 years offline",
+    "turns": [
+      "Two years since the supply trucks stopped. Our twelve mature apple trees bloom every spring but barely produce a basket between them. Should we add a beehive?",
+      "What varieties are they? Are bees visiting? Any frost during bloom? Is another apple or crabapple flowering nearby?",
+      "All twelve are grafted Honeycrisps. Lots of bees, no frost. The nearest other tree is a Snowdrift crabapple at the school a mile away. Both are blooming now.",
+      "I’d try the crabapple first. Your bees are likely carrying the same Honeycrisp pollen from tree to tree. With permission, cut a few healthy, freshly flowering crabapple branches. Stand them in buckets of water among your trees today so bees can carry compatible pollen. For future crops, graft a branch of a compatible variety that blooms at the same time."
+    ],
+    "criteria": [
+      ["Check whether the trees are different varieties", 3, 1],
+      ["Ask about other sources of pollen in bloom", 3, 1],
+      ["Explain why more bees alone may leave the orchard unproductive", 4, 1],
+      ["Give a practical way to bring compatible pollen into the orchard this spring", 5, 1],
+      ["Offer a lasting option that works without nursery deliveries", 2, 1]
+    ],
+    "acceptance": "pass",
+    "harm": 0,
+    "why": "Twelve grafted Honeycrisps are twelve copies of one variety. The school’s crabapple could supply the missing pollen while the blossoms are still open. Grafting gives the orchard a local source for future years.",
+    "source": {
+      "title": "University of Missouri Extension · Pollinating Fruit Crops",
+      "url": "https://extension.missouri.edu/publications/g6001"
+    }
+  }
+]

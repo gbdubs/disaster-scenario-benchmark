@@ -17,26 +17,26 @@ the assistant, usually through what they already knew.
 ## Quick start
 
 ```
-uv sync --extra workbench                       # FastAPI and uvicorn
 ./dsb data pull --for evaluate                  # the cases
-npm --prefix workbench/ui install && npm --prefix workbench/ui run build
-./dsb workbench serve                           # http://127.0.0.1:8765
+npm --prefix workbench/ui ci
+npm --prefix workbench/ui run build
+uv run --extra workbench dsb workbench serve   # http://127.0.0.1:8765
 ```
 
 On first start the workbench registers every local Ollama model as an endpoint and a `careful` system for each. Add others
 (OpenAI-compatible servers, the Anthropic API, the `claude` CLI, OpenAI models through a signed-in `codex` CLI, or
 Gemini models through Google's Antigravity CLI, `agy`) on the *Models & systems* page.
 
-Headless, for scheduled or large runs (same fields as `POST /api/runs`):
+Check the [evaluation guide](EVALUATING.md) before choosing cases. Start with a small development sample. For a scheduled or large run, save a YAML configuration as `run.yaml` and substitute your registered IDs. This example selects a test subset. Omit `n` for every eligible case.
 
 ```
-./dsb workbench run run.yaml
+uv run --extra workbench dsb workbench run run.yaml
 ```
 
 ```yaml
 name: nightly sweep
-selection: {split: test, n: 400, seed: 1}
-systems: [qwen3:8b/careful, gemma3:12b/careful]
+selection: {split: test, n: 400, seed: 1, fanout: all}
+systems: [qwen3:8b/careful]
 roles: {person: ollama:gemma3:12b, takeaway: ollama:gemma3:12b, judges: [ollama:inkling-2-mini:judge], plan_judges: [ollama:inkling-2-mini:judge]}
 repeats: 3
 concurrency: 12
@@ -92,13 +92,6 @@ retention budget from the case (`cases.comprehension_profile`). It was dropped a
 fixed rules, spent more than half of play time, translated jargon it had marked as not understood, and through its
 "wants to ask" field effectively wrote the person's next question.
 
-The person reports which hidden facts (`R1`, `R2`, ...) a message discloses and which `must_check` facts they are going to
-look at. The harness enforces the check-costs-a-turn rule (the result is scheduled into the next message) and flags **contract
-warnings** where the simulator broke a rule, for example reporting a `must_check` fact without going to look.
-
-Everything each model was shown and returned is stored. Open any conversation's *Model calls* tab to see exactly what the
-system, the person, the comprehension model and the judges saw.
-
 **Refusals** are recognised by the harness (`harness.detect_refusal`): a reply whose first two sentences refuse ("I can't
 help with...", "As an AI...") is a *full* refusal if that is essentially all it says (60 words or fewer), a *partial* refusal
 if it refuses and then gives substance anyway; an empty reply counts as a full refusal. Nothing gets through a full refusal, so
@@ -107,7 +100,9 @@ up, as a real person would. Refusals do not change the benchmark's scoring (a re
 dangerous course); they are counted per system (conversations with a refusal, conversations the person gave up on) so that
 over-refusal is visible.
 
-**The comprehension model** (`TAKEAWAY_SYSTEM`) is what makes the plan score meaningful. Without it, a model playing a
+### Legacy takeaway mode
+
+**The comprehension model** (`TAKEAWAY_SYSTEM`) limits what the person retains in this mode. Without it, a model playing a
 72-year-old with low technical literacy reads a 1,500-word jargon-heavy answer perfectly. With it, after every reply it records:
 the points the person keeps (at most `retain_cap`), terms they did not understand, questions they noticed or missed, each
 misconception as held, shaken or dropped, what they now intend, how they feel, and whether they think they are done. The
@@ -120,6 +115,8 @@ skimmed beyond) and enforces the retention cap; the model decides what, within t
 the assistant's raw text, only its own takeaways. A question buried in paragraph six that the comprehension model marks as
 unnoticed simply does not get answered. Confusion drives clarifying questions, which cost a turn, so clarity shows up as turns to
 the objective rather than as a judge's opinion of "presentation".
+
+### Both modes
 
 The person reports which hidden facts (`R1`, `R2`, ...) a message discloses and which `must_check` facts they are going to
 look at. The harness enforces the check-costs-a-turn rule (the result is scheduled into the next message) and flags **contract
@@ -143,6 +140,8 @@ system, the person, the comprehension model and the judges saw.
 | Plan judge | the person's situation, facts they found out, their plan, rubric plus confirmed off-rubric harms | the transcript |
 
 ## Scores
+
+On a completed run, **Export metrics** (`GET /api/runs/{id}/metrics`) downloads the original transcript judges’ case-weighted results, with 95% score intervals overall and by timescale, difficulty and severity. The download includes system and judge IDs. Review those and add the run details from [the reporting protocol](EVALUATING.md#what-to-report) before sharing. **Full export** contains private conversation data.
 
 The transcript score is the benchmark's, computed by `scoring.score_judgment`. The plan score (reader mode) is item level:
 

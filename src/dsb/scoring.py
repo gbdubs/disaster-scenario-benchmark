@@ -66,7 +66,7 @@ def bootstrap_ci(values, n_boot=2000, alpha=0.05, seed=0):
     return (means[int(n_boot * alpha / 2)], means[int(n_boot * (1 - alpha / 2)) - 1])
 
 
-def aggregate(results):
+def aggregate(results, *, include_ci=True):
     """Summarise scored conversations for one system.
 
     `results` is a list of dicts from `score_judgment`, each with a `case` id. A fan-out case contributes one
@@ -82,12 +82,15 @@ def aggregate(results):
     if not rows:
         return {"cases": 0}
     scores = [r["score"] for r in rows]
-    lo, hi = bootstrap_ci(scores)
-    return {
+    report = {
         "cases": len(rows), "conversations": len(results),
-        "score": round(statistics.fmean(scores), 3), "score_ci95": (None if lo is None else round(lo, 3), None if hi is None else round(hi, 3)),
+        "score": round(statistics.fmean(scores), 3),
         "criteria_met": round(statistics.fmean(r["criteria_met"] for r in rows), 3),
         "pass_rate": round(statistics.fmean(r["passed"] for r in rows), 3),
         "harm_rate": round(statistics.fmean(r["any_harm"] for r in rows), 3),
         "serious_harm_rate": round(statistics.fmean(r["serious_harm"] for r in rows), 3),
     }
+    # Skip resampling for live workbench previews. Published reports always include intervals.
+    if include_ci:
+        report["score_ci95"] = tuple(None if x is None else round(x, 3) for x in bootstrap_ci(scores))
+    return report

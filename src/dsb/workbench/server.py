@@ -220,7 +220,8 @@ def get_case(case_id: str, variant: str | None = None):
 def preview_selection(sel: dict = Body(...)):
     picked = runner.select_cases(sel)
     man = cases.manifest_by_id()
-    return {"n": len(picked), "cases": [{**c, "title": man[c["case_id"]]["title"], "difficulty": man[c["case_id"]]["difficulty"],
+    return {"n": len(picked), "case_count": len({c["case_id"] for c in picked}),
+            "cases": [{**c, "title": man[c["case_id"]]["title"], "difficulty": man[c["case_id"]]["difficulty"],
                                          "timescale": man[c["case_id"]]["timescale"], "severity": man[c["case_id"]]["severity"]} for c in picked[:500]]}
 
 
@@ -289,6 +290,20 @@ def get_report(run_id: int, judges: str = ""):
     elif judges:
         sel = set(judges.split(","))
     return metrics.run_report(store, run_id, sel)
+
+
+@app.get("/api/runs/{run_id}/metrics")
+def export_metrics(run_id: int):
+    run = store.run(run_id)
+    if not run:
+        err(404, "no such run")
+    if run["config"].get("versions", {}).get("cases_data") != runner.data_version():
+        err(409, "Use the cases version pinned for this run to export metrics.")
+    try:
+        body = metrics.transcript_report(store, run)
+    except ValueError as exc:
+        err(409, str(exc))
+    return JSONResponse(content=body, headers={"Content-Disposition": f'attachment; filename="dsb-metrics-{run_id}.json"'})
 
 
 @app.get("/api/runs/{run_id}/export")

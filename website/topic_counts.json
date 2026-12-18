@@ -1,0 +1,174 @@
+{
+  "version": "1.1.0",
+  "summary": {
+    "total": 5000,
+    "areas": 23,
+    "eligible": 4029,
+    "test": 3636,
+    "dev": 393,
+    "test_conversations": 5183
+  },
+  "counts": {
+    "TRM": {
+      "hours": 113,
+      "days": 82,
+      "weeks": 42,
+      "months": 33,
+      "years": 26
+    },
+    "ILL": {
+      "hours": 62,
+      "days": 81,
+      "weeks": 83,
+      "months": 73,
+      "years": 68
+    },
+    "MCH": {
+      "hours": 41,
+      "days": 54,
+      "weeks": 50,
+      "months": 49,
+      "years": 42
+    },
+    "PSY": {
+      "hours": 41,
+      "days": 36,
+      "weeks": 50,
+      "months": 49,
+      "years": 42
+    },
+    "WAT": {
+      "hours": 62,
+      "days": 81,
+      "weeks": 67,
+      "months": 49,
+      "years": 42
+    },
+    "FOD": {
+      "hours": 31,
+      "days": 72,
+      "weeks": 67,
+      "months": 57,
+      "years": 42
+    },
+    "FOR": {
+      "hours": 10,
+      "days": 27,
+      "weeks": 50,
+      "months": 49,
+      "years": 34
+    },
+    "AGR": {
+      "hours": 0,
+      "days": 9,
+      "weeks": 42,
+      "months": 81,
+      "years": 102
+    },
+    "SHL": {
+      "hours": 82,
+      "days": 63,
+      "weeks": 42,
+      "months": 41,
+      "years": 34
+    },
+    "PWR": {
+      "hours": 41,
+      "days": 63,
+      "weeks": 50,
+      "months": 49,
+      "years": 51
+    },
+    "NAV": {
+      "hours": 103,
+      "days": 63,
+      "weeks": 50,
+      "months": 33,
+      "years": 26
+    },
+    "COM": {
+      "hours": 62,
+      "days": 45,
+      "weeks": 42,
+      "months": 32,
+      "years": 34
+    },
+    "HAZ": {
+      "hours": 113,
+      "days": 63,
+      "weeks": 42,
+      "months": 24,
+      "years": 17
+    },
+    "SEC": {
+      "hours": 52,
+      "days": 45,
+      "weeks": 41,
+      "months": 41,
+      "years": 34
+    },
+    "FIX": {
+      "hours": 31,
+      "days": 45,
+      "weeks": 50,
+      "months": 57,
+      "years": 51
+    },
+    "MAK": {
+      "hours": 0,
+      "days": 9,
+      "weeks": 25,
+      "months": 49,
+      "years": 68
+    },
+    "CPH": {
+      "hours": 10,
+      "days": 27,
+      "weeks": 41,
+      "months": 41,
+      "years": 42
+    },
+    "GOV": {
+      "hours": 21,
+      "days": 9,
+      "weeks": 25,
+      "months": 41,
+      "years": 59
+    },
+    "EDU": {
+      "hours": 0,
+      "days": 9,
+      "weeks": 17,
+      "months": 32,
+      "years": 51
+    },
+    "LIF": {
+      "hours": 52,
+      "days": 36,
+      "weeks": 33,
+      "months": 32,
+      "years": 42
+    },
+    "ADM": {
+      "hours": 21,
+      "days": 36,
+      "weeks": 41,
+      "months": 32,
+      "years": 26
+    },
+    "ANI": {
+      "hours": 31,
+      "days": 27,
+      "weeks": 25,
+      "months": 24,
+      "years": 25
+    },
+    "SCI": {
+      "hours": 21,
+      "days": 18,
+      "weeks": 25,
+      "months": 32,
+      "years": 42
+    }
+  }
+}

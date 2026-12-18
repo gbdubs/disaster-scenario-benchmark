@@ -9,6 +9,8 @@
 | `tests/`, `experiments/` (code), `docs/`, `benchmark.yaml` | trial transcripts, experiment results |
 | `data.lock.json`: which archive, exactly, each segment is | superseded material and raw run logs |
 
+The public [pilot snapshot](pilots.json) contains only version numbers, counts and aggregate metrics. It is reproducible from the two pinned archives. The [topic table](../website/topic_counts.json) counts manifest rows by area and timescale. Its [illustrative scenarios](../examples/scenarios.yaml) are written separately for the public site.
+
 The rule of thumb: if a person wrote it to define *how* the benchmark works, it is code or configuration. If a model or a run produced it, or it is a benchmark item, it is data.
 
 ## Segments
@@ -54,8 +56,10 @@ Published versions are never overwritten: every version has its own object (`cas
 ...                                          # change cases, run the pipeline, etc.
 ./dsb validate data/cases/benchmarks         # everything still valid
 ./dsb data status                            # shows which segments are `modified`
-./dsb data publish cases authoring --version 1.1.0 --message "what changed"
-git add data.lock.json CHANGELOG.md && git commit
+./dsb data publish cases authoring --version 1.2.0 --message "what changed"
+uv run python scripts/topic_counts.py
+uv run python scripts/pilot_results.py        # after pulling matching evidence and reviewing compatibility
+# Review the results, update benchmark.yaml and CHANGELOG.md, then commit the pins and public files.
 ```
 
 `publish` rebuilds the manifest, makes sure every case file carries the canary line, uploads only the segments whose contents changed, and updates the lock file. Version numbers: change the first number when scores would not be comparable with the previous version (cases added, removed or re-scored in bulk); the second for corrections to individual cases; the third for changes that cannot affect a score.

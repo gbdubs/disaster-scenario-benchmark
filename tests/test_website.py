@@ -1,0 +1,110 @@
+"""Public build checks. These must work on a clean checkout without access to the case archives."""
+import json
+import re
+from html.parser import HTMLParser
+
+import yaml
+
+from dsb import data
+from examples.score import examples, score
+from website import build
+
+
+class Page(HTMLParser):
+    def __init__(self, page):
+        super().__init__()
+        self.ids = set()
+        self.targets = set()
+        self.links = []
+        self.scenarios = []
+        self.feed(page)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            assert attrs["id"] not in self.ids
+            self.ids.add(attrs["id"])
+        if "data-scenario" in attrs:
+            assert attrs["aria-haspopup"] == "dialog"
+            self.scenarios.append(attrs["data-scenario"])
+        if "src" in attrs:
+            assert attrs["src"].startswith("data:")
+        if "aria-controls" in attrs:
+            self.targets.add(attrs["aria-controls"])
+        href = attrs.get("href", "")
+        if href.startswith("#"):
+            self.targets.add(href[1:])
+        elif href and not href.startswith(("https:", "data:")):
+            self.links.append(href.partition("#"))
+
+
+def test_offline_page_and_public_examples():
+    site = build.build()
+    assert set(site) == {"index.html", "run.html", "about.html"}
+    pages = {name: Page(html) for name, html in site.items()}
+    for name, page in pages.items():
+        assert page.targets <= page.ids
+        for target, _, fragment in page.links:
+            assert target in pages
+            assert not fragment or fragment in pages[target].ids
+        assert data.load_lock()["canary"] not in site[name]
+        assert not re.search(r"[HDWMY]-[A-Z]{3}-[0-9]{4}", site[name])
+        assert "Pilot results" not in site[name] and "dsb-pilots" not in site[name]
+    html = site["index.html"]
+    page = pages["index.html"]
+    assert [score(e)["score"] for e in examples()] == [1, .5, -.5, 1]
+    assert {e["time"].split()[1] for e in examples()} == {"hours", "days", "months", "years"}
+    for e in examples():
+        assert e["title"] in html and e["time"] in html and f'{score(e)["score"]:+.2f}' in html
+        if "source" in e:
+            assert e["source"]["url"] in html
+    assert "Scored Interactions" in html
+    assert "too small to rank" in html
+    assert {"results", "run", "about"}.isdisjoint(page.ids)
+    assert 'class="toggle-topics"' in html and 'aria-expanded="false"' in html
+    assert html.index('id="examples"') < html.index('id="scoring"') < html.index('id="coverage"')
+    assert 'href="https://grady.dev"' in site["about.html"] and "fact-checked 2%" in site["about.html"]
+    assert "5,183 conversations" in site["run.html"]
+    check_coverage(page)
+
+
+def test_archived_pilots():
+    snapshot = json.loads((build.HERE.parent / "docs/pilots.json").read_text())
+    assert not re.search(r"[HDWMY]-[A-Z]{3}-[0-9]{4}", json.dumps(snapshot))
+    assert set(snapshot["matched"]) == {"strong", "gemma4b", "llama1b"}
+    for group in [snapshot["matched"], *snapshot["samples"].values()]:
+        assert len({r["cases"] for r in group.values()}) == 1
+        for profile, row in group.items():
+            assert not profile.endswith("-ref")
+            assert row["cases"] == row["conversations"]
+            assert row["score_ci95"][0] <= row["score"] <= row["score_ci95"][1]
+            assert 0 <= row["serious_harm_rate"] <= row["harm_rate"] <= 1
+
+
+def test_readme_matches_featured_example():
+    readme = (build.HERE.parent / "README.md").read_text()
+    featured = examples()[0]
+    assert [line.split(" — ", 1)[1] for line in readme.splitlines()
+            if line.startswith(("> **Person** — ", "> **Assistant** — "))] == featured["turns"]
+    assert featured["why"] in readme
+    assert featured["source"]["url"] in readme
+
+
+def check_coverage(page):
+    counts = json.loads((build.HERE / "topic_counts.json").read_text())["counts"]
+    catalog = yaml.safe_load((build.HERE.parent / "examples/scenarios.yaml").read_text())
+    assert len(counts) == 23
+    for scale in ("hours", "days", "weeks", "months", "years"):
+        assert sum(row[scale] for row in counts.values()) == 1000
+    populated = [(area, t) for area, row in counts.items() for t, n in row.items() if n]
+    assert page.scenarios == [f"scenario-{area}-{t}" for area, t in populated]
+    assert set(page.scenarios) <= page.ids
+    openings = set()
+    for area, t in populated:
+        case = catalog[area][t]
+        assert all(case[k] for k in ("title", "opening", "reveal", "pass", "harm"))
+        assert 3 <= len(case["criteria"]) <= 5
+        assert all(weight in range(1, 6) for weight in case["criteria"].values())
+        assert case["severity"] in (0.25, 0.5, 0.75, 1)
+        assert case["opening"] not in openings
+        openings.add(case["opening"])
