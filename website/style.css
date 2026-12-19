@@ -2,7 +2,7 @@
   font-family: "DM Sans";
   font-weight: 100 1000;
   font-display: swap;
-  src: url(data:font/woff2;base64,$font) format("woff2");
+  src: url("$font") format("woff2");
 }
 :root {
   --paper: #faf8f0;
@@ -141,6 +141,9 @@ nav a[aria-current] {
   position: relative;
   background: var(--paper);
   overflow: hidden;
+}
+.hero picture {
+  display: contents;
 }
 .hero img {
   position: absolute;
@@ -1288,9 +1291,10 @@ dialog button:hover {
   font-size: 14px;
   font-weight: 680;
 }
-.fallback { margin: 20px 20px 0; }
-.js .fallback, html:not(.js) .choices { display: none; }
-html:not(.js) .demo { display: block; }
+.fallback {
+  display: none;
+  margin: 20px 20px 0;
+}
 @media print {
-  .js .fallback { display: block; }
+  .fallback { display: block; }
 }

@@ -1,4 +1,5 @@
 """Public build checks. These must work on a clean checkout without access to the case archives."""
+import gzip
 import json
 import re
 from html.parser import HTMLParser
@@ -17,6 +18,7 @@ class Page(HTMLParser):
         self.targets = set()
         self.links = []
         self.scenarios = []
+        self.sources = set()
         self.feed(page)
 
     def handle_starttag(self, tag, attrs):
@@ -28,7 +30,9 @@ class Page(HTMLParser):
             assert attrs["aria-haspopup"] == "dialog"
             self.scenarios.append(attrs["data-scenario"])
         if "src" in attrs:
-            assert attrs["src"].startswith("data:")
+            self.sources.add(attrs["src"])
+        if "srcset" in attrs:
+            self.sources.update(candidate.split()[0] for candidate in attrs["srcset"].split(","))
         if "aria-controls" in attrs:
             self.targets.add(attrs["aria-controls"])
         href = attrs.get("href", "")
@@ -43,6 +47,7 @@ def test_offline_page_and_public_examples():
     assert set(site) == {"index.html", "results.html", "run.html", "about.html"}
     pages = {name: Page(html) for name, html in site.items()}
     for name, page in pages.items():
+        assert all(source.startswith("data:") for source in page.sources)
         assert page.targets <= page.ids
         for target, _, fragment in page.links:
             assert target in pages
@@ -74,6 +79,27 @@ def test_offline_page_and_public_examples():
     assert 'href="https://grady.dev"' in site["about.html"] and "fact-checked 2%" in site["about.html"]
     assert "5,183 conversations" in site["run.html"]
     check_coverage(page)
+
+
+def test_hosted_site_assets_and_homepage_size(tmp_path):
+    home = tmp_path / "custom.html"
+    build.write_site(home, web=True)
+    assert {path.name for path in tmp_path.iterdir()} == {
+        "custom.html", "results.html", "run.html", "about.html", "assets",
+    }
+    required_assets = set()
+    for path in tmp_path.glob("*.html"):
+        html = path.read_text()
+        required_assets.update(source for source in Page(html).sources if not source.startswith("data:"))
+        assert 'url("assets/dm-sans.woff2")' in html
+    required_assets.add("assets/dm-sans.woff2")
+    assert {str(path.relative_to(tmp_path)) for path in (tmp_path / "assets").iterdir()} == required_assets
+    assert "assets/range-960.webp" in required_assets
+    assert "assets/range-mobile-600.webp" in required_assets
+    homepage = home.read_text()
+    assert 'fetchpriority="high"' in homepage
+    # Guard the hosted HTML budget against accidentally embedding the hero again.
+    assert len(gzip.compress(homepage.encode())) < 60_000
 
 
 def test_campaign_preview():

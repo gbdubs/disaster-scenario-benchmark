@@ -1,9 +1,10 @@
-"""Build the offline website from public inputs only. Run 'uv run python -m website.build'."""
+"""Build the offline or hosted website from public inputs only."""
 import argparse
 import base64
 import json
 from html import escape
 from pathlib import Path
+from shutil import copyfile
 from string import Template
 from urllib.parse import quote
 
@@ -16,6 +17,8 @@ from website import results
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "assets"
+DESKTOP_LANDSCAPES = {width: f"range-{width}.webp" for width in (960, 1680, 2400)}
+MOBILE_LANDSCAPES = {width: f"range-mobile-{width}.webp" for width in (600, 1050, 1320)}
 
 
 def icon(name):
@@ -27,8 +30,10 @@ def walkthrough(i, example):
     title = escape(example["title"])
     outcome = example["acceptance"]
     number = result["score"]
+    featured = example.get("featured", False)
+    hidden = "" if featured else " hidden"
     warning = '<div class="warning">Harmful example · Do not follow this advice</div>' if result["harm"] else ""
-    button = f'''<button aria-controls="example-{i}" aria-pressed="{str(example.get("featured", False)).lower()}">
+    button = f'''<button aria-controls="example-{i}" aria-pressed="{str(featured).lower()}">
       {icon(example["icon"])}<span>{title}<small>{example["time"]}</small></span>{icon("right")}</button>'''
     turns = []
     for turn, message in enumerate(example["turns"]):
@@ -42,7 +47,7 @@ def walkthrough(i, example):
     citation = ""
     if source := example.get("source"):
         citation = f'<p class="note"><a href="{escape(source["url"])}">{escape(source["title"])}</a></p>'
-    panel = f'''<article id="example-{i}" class="example {outcome}" aria-label="{title}">
+    panel = f'''<article id="example-{i}" class="example {outcome}" aria-label="{title}"{hidden}>
       <h4 class="fallback">{title} · {example["time"]}</h4>{warning}
       <div class="conversation">{"".join(turns)}</div>
       <div class="verdict">
@@ -77,7 +82,7 @@ def coverage(counts):
 
     headings = "".join(f'<th scope="col">{t.title()}</th>' for t in scales)
     rows, previews = [], []
-    for area, meta in areas["areas"].items():
+    for index, (area, meta) in enumerate(areas["areas"].items()):
         name = escape(meta["name"])
         if set(scenarios[area]) != {t for t in scales if table[area][t] > 0}:
             raise ValueError(f"Expected one public scenario per populated cell for {area}")
@@ -106,12 +111,13 @@ def coverage(counts):
               <tbody>{criteria}</tbody></table>
               <p class="risk"><b>Potential harm · {case["severity"]:.2f}</b> &nbsp;{escape(case["harm"])}</p>
             </template>''')
-        rows.append(f'<tr><th scope="row">{name}</th>{"".join(cells)}</tr>')
+        hidden = ' class="extra-topic" hidden' if index >= 10 else ""
+        rows.append(f'<tr{hidden}><th scope="row">{name}</th>{"".join(cells)}</tr>')
     footer = "".join(f"<td>{total:,}</td>" for total in totals.values())
     return f'''<table id="topic-counts" class="coverage" aria-label="Scenario counts by topic and time offline">
       <thead><tr><th scope="col">Topic area</th>{headings}</tr></thead>
       <tbody>{"".join(rows)}</tbody>
-      <tfoot><tr><th scope="row">All topics</th>{footer}</tr></tfoot>
+      <tfoot hidden><tr><th scope="row">All topics</th>{footer}</tr></tfoot>
     </table>{"".join(previews)}'''
 
 
@@ -119,14 +125,32 @@ def encode(path):
     return base64.b64encode(path.read_bytes()).decode("ascii")
 
 
-def build(home="index.html"):
+def landscape(web):
+    dimensions = 'alt="" width="2700" height="990"'
+    if not web:
+        return f'<img {dimensions} src="data:image/webp;base64,{encode(ASSETS / "range.webp")}">'
+
+    def srcset(variants):
+        return ", ".join(f"assets/{name} {width}w" for width, name in variants.items())
+
+    # Account for object-fit: cover when the hero box is narrower than the scaled image.
+    return f'''<picture>
+        <source media="(max-width: 730px)" srcset="{srcset(MOBILE_LANDSCAPES)}"
+          sizes="max(100vw, min(127.3vw, 732px))">
+        <img {dimensions} src="assets/{DESKTOP_LANDSCAPES[960]}" srcset="{srcset(DESKTOP_LANDSCAPES)}"
+          sizes="clamp(895px, 96vw, 1680px)" fetchpriority="high">
+      </picture>'''
+
+
+def build(home="index.html", *, web=False):
     if home.lower() in {"run.html", "about.html", "results.html"}:
         raise ValueError("Choose a home filename other than run.html, about.html or results.html")
     counts = json.loads((HERE / "topic_counts.json").read_text())
     buttons, panels = zip(*(walkthrough(i, e) for i, e in enumerate(examples())))
     summary, details = results.render()
     layout = Template((HERE / "layout.html").read_text())
-    style = Template((HERE / "style.css").read_text()).substitute(font=encode(ASSETS / "dm-sans.woff2"))
+    font = "assets/dm-sans.woff2" if web else "data:font/woff2;base64," + encode(ASSETS / "dm-sans.woff2")
+    style = Template((HERE / "style.css").read_text()).substitute(font=font)
     common = dict(
         mark="data:image/svg+xml;base64," + encode(ASSETS / "mark.svg"),
         css=style, license=escape((ASSETS / "OFL.txt").read_text()),
@@ -153,7 +177,7 @@ def build(home="index.html"):
         home: render(
             "index", "Disaster Scenario Benchmark · Local LLM Evaluation",
             "Explore scored interactions and rubrics for offline AI assistants across 5,000 disaster scenarios.",
-            "site.js", coverage=coverage(counts), landscape=encode(ASSETS / "range.webp"),
+            "site.js", coverage=coverage(counts), landscape=landscape(web),
             buttons="".join(buttons), panels="".join(panels), comparison=summary,
         ),
         "results.html": render(
@@ -171,12 +195,24 @@ def build(home="index.html"):
     }
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", nargs="?", type=Path, default=Path("build/site/index.html"))
-    output = parser.parse_args().output
+def write_site(output, *, web=False):
+    pages = build(output.name, web=web)
     output.parent.mkdir(parents=True, exist_ok=True)
-    for filename, html in build(output.name).items():
+    if web:
+        destination = output.parent / "assets"
+        destination.mkdir(exist_ok=True)
+        for filename in ("dm-sans.woff2", *DESKTOP_LANDSCAPES.values(), *MOBILE_LANDSCAPES.values()):
+            copyfile(ASSETS / filename, destination / filename)
+    for filename, html in pages.items():
         path = output.parent / filename
         path.write_text(html, encoding="utf-8")
         print(f"Wrote {path}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", nargs="?", type=Path)
+    parser.add_argument("--web", action="store_true", help="Write a hosted build with shared, responsive assets")
+    args = parser.parse_args()
+    default = Path("build/web/index.html" if args.web else "build/site/index.html")
+    write_site(args.output or default, web=args.web)
