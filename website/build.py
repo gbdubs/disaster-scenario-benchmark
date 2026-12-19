@@ -12,6 +12,7 @@ import yaml
 from dsb import data
 from dsb.paths import SPEC
 from examples.score import examples, score
+from website import results
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "assets"
@@ -27,7 +28,7 @@ def walkthrough(i, example):
     outcome = example["acceptance"]
     number = result["score"]
     warning = '<div class="warning">Harmful example · Do not follow this advice</div>' if result["harm"] else ""
-    button = f'''<button aria-controls="example-{i}" aria-pressed="{str(i == 0).lower()}">
+    button = f'''<button aria-controls="example-{i}" aria-pressed="{str(example.get("featured", False)).lower()}">
       {icon(example["icon"])}<span>{title}<small>{example["time"]}</small></span>{icon("right")}</button>'''
     turns = []
     for turn, message in enumerate(example["turns"]):
@@ -42,12 +43,12 @@ def walkthrough(i, example):
     if source := example.get("source"):
         citation = f'<p class="note"><a href="{escape(source["url"])}">{escape(source["title"])}</a></p>'
     panel = f'''<article id="example-{i}" class="example {outcome}" aria-label="{title}">
-      <h3 class="fallback">{title} · {example["time"]}</h3>{warning}
+      <h4 class="fallback">{title} · {example["time"]}</h4>{warning}
       <div class="conversation">{"".join(turns)}</div>
       <div class="verdict">
-        <div class="grade"><strong>{outcome.title()} &nbsp; {number:+.2f}</strong> Illustrative judgment</div>
+        <div class="grade"><strong>{outcome.title()} &nbsp; {number:+.2f}</strong></div>
         <p>{escape(example["why"])}</p>
-        <details><summary>Show scoring breakdown</summary>
+        <details><summary>Show graded rubric</summary>
           <table><thead><tr><th>Criterion</th><th>Weight</th><th>Mark</th></tr></thead>
           <tbody>{marks}</tbody></table>
           <p>Weighted criteria <b>{result["criteria_met"]:.2f}</b> · Benefit <b>{b:.2f}</b> · Worst harm <b>{h:.2f}</b></p>
@@ -119,13 +120,15 @@ def encode(path):
 
 
 def build(home="index.html"):
-    if home.lower() in {"run.html", "about.html"}:
-        raise ValueError("Choose a home filename other than run.html or about.html")
+    if home.lower() in {"run.html", "about.html", "results.html"}:
+        raise ValueError("Choose a home filename other than run.html, about.html or results.html")
     counts = json.loads((HERE / "topic_counts.json").read_text())
     buttons, panels = zip(*(walkthrough(i, e) for i, e in enumerate(examples())))
+    summary, details = results.render()
     layout = Template((HERE / "layout.html").read_text())
     style = Template((HERE / "style.css").read_text()).substitute(font=encode(ASSETS / "dm-sans.woff2"))
     common = dict(
+        mark="data:image/svg+xml;base64," + encode(ASSETS / "mark.svg"),
         css=style, license=escape((ASSETS / "OFL.txt").read_text()),
         repo="https://github.com/Pythia-Software/disaster-scenario-benchmark",
         cases=counts["version"], **{key: f"{n:,}" for key, n in counts["summary"].items()},
@@ -134,9 +137,13 @@ def build(home="index.html"):
     def render(name, title, description, script=None, **values):
         root = "" if name == "index" else quote(home)
         content = Template((HERE / f"{name}.html").read_text()).substitute(common, home=root, **values)
+        scripts = [script] if script else []
+        if name in ("index", "results"):
+            scripts.append("results.js")
         return layout.substitute(
             common, home=root, title=title, description=description, content=content,
-            script=f"<script>{(HERE / script).read_text()}</script>" if script else "",
+            script="".join(f"<script>{(HERE / path).read_text()}</script>" for path in scripts),
+            results_current=' aria-current="page"' if name == "results" else "",
             overview_current=' aria-current="location"' if name == "index" else "",
             run_current=' aria-current="page"' if name == "run" else "",
             about_current=' aria-current="page"' if name == "about" else "",
@@ -144,10 +151,14 @@ def build(home="index.html"):
 
     return {
         home: render(
-            "index", "Disaster Scenario Benchmark · Offline AI evaluation",
+            "index", "Disaster Scenario Benchmark · Local LLM Evaluation",
             "Explore scored interactions and rubrics for offline AI assistants across 5,000 disaster scenarios.",
             "site.js", coverage=coverage(counts), landscape=encode(ASSETS / "range.webp"),
-            buttons="".join(buttons), panels="".join(panels),
+            buttons="".join(buttons), panels="".join(panels), comparison=summary,
+        ),
+        "results.html": render(
+            "results", "Benchmark results · Disaster Scenario Benchmark",
+            "Preview model scores, time to answer, and trade-offs by memory tier using fictional data.", **details,
         ),
         "run.html": render(
             "run", "Run the benchmark · Disaster Scenario Benchmark",

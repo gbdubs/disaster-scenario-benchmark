@@ -10,7 +10,7 @@ function chooseExample(button) {
 buttons.forEach((button) =>
   button.addEventListener("click", () => chooseExample(button)),
 );
-chooseExample(buttons[0]);
+chooseExample(document.querySelector('.choices [aria-pressed="true"]'));
 
 const toggle = document.querySelector(".toggle-topics");
 const topics = document.querySelector("#topic-counts");
@@ -43,8 +43,8 @@ const links = [...document.querySelectorAll('nav a[href^="#"]')];
 const sections = links.map((link) => document.querySelector(link.hash));
 function markLocation() {
   const top = document.querySelector("header").offsetHeight + 30;
-  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
-  const active = atBottom ? sections.at(-1) : sections
+  const inResults = document.querySelector("#results").getBoundingClientRect().top < Math.max(top, window.innerHeight / 2);
+  const active = inResults ? null : sections
     .filter((section) => section.getBoundingClientRect().top <= top)
     .pop();
   links.forEach((link, i) => {
@@ -54,7 +54,6 @@ function markLocation() {
 }
 window.addEventListener("scroll", markLocation, { passive: true });
 window.addEventListener("resize", markLocation);
-markLocation();
 document.documentElement.classList.add("js");
 
 const dialog = document.querySelector("#scenario");
@@ -74,3 +73,4 @@ dialog.addEventListener("click", (event) => {
   if (event.clientX < rect.left || event.clientX > rect.right ||
       event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 });
+markLocation();

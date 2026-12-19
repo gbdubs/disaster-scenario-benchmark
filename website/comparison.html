@@ -1,0 +1,28 @@
+<div class="results-preview" hidden>
+  <div class="chart-header">
+    $chart_heading
+    $ram_controls
+  </div>
+  <p class="lead">Each dot shows a model’s score and median wait per reply during the run. Faster answers are on the left. The green line marks the Pareto frontier, where a higher score means a longer wait.</p>
+  <div class="comparison">
+    <figure>
+      <figcaption>Mean transcript score</figcaption>
+      <div class="plot" aria-hidden="true">
+        <div class="ticks vertical"><span>1.00</span><span>0.75</span><span>0.50</span><span>0.25</span><span>0.00</span></div>
+        <div class="ticks horizontal"><span>0</span><span>15</span><span>30</span><span>45</span><span>60</span></div>
+        <svg viewBox="0 0 60 100" preserveAspectRatio="none">
+          <polyline vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="points"></div>
+      </div>
+      <div class="speed">Median time to answer (seconds per reply)</div>
+    </figure>
+    <div>
+      <p id="frontier" aria-live="polite"></p>
+      <table aria-label="Fictional models within the RAM limit">
+        <thead><tr><th scope="col">Model</th><th scope="col">Fits</th><th scope="col">Time</th><th scope="col">Score</th></tr></thead>
+        <tbody>$rows</tbody>
+      </table>
+    </div>
+  </div>
+</div>

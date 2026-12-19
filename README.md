@@ -18,7 +18,7 @@ A simulator plays one person with a specific problem. The assistant sees only th
 
 **Pass (+1.00).** The 28-day clock started when she first used the pen, 15 days before the outage. The assistant saves her only supply and catches the approaching deadline. [Lantus SoloStar storage instructions (US label, p. 15, PDF)](https://products.sanofi.us/lantus/lantus.pdf#page=15)
 
-[See all four fictional examples](examples/walkthroughs.json). They cover shelter power after six hours offline, insulin storage after nine days, winter food stores after eight months and an apple orchard after two years. The benchmark’s scoring code converts illustrative marks into scores.
+[See all five fictional examples](examples/walkthroughs.json). They cover a deer collision out of cell range, shelter power after six hours offline, insulin storage after nine days, winter food stores after eight months and an apple orchard after two years. The benchmark’s scoring code converts illustrative marks into scores.
 
 ## Try it without models or data access
 
@@ -29,7 +29,7 @@ uv run python examples/score.py
 uv run python -m website.build
 ```
 
-Open `build/site/index.html` in a browser. Keep the three HTML files together for offline use. The home page includes four scored interactions, a scoring explanation and an interactive table of 23 topics across five timescales. The Run guide and About pages open separately. The first environment setup may require internet access.
+Open `build/site/index.html` in a browser. Keep the four HTML files together for offline use. The home page includes five scored interactions, a scoring explanation, an interactive table of 23 topics across five timescales and a chart comparing scores with time to answer. The Results page shows model-only scores, trade-offs and response times. Both pages default to 16 GB of RAM. The chart and results use fictional data while evaluations are underway. The Run guide and About pages open separately. The first environment setup may require internet access.
 
 ## Evaluate an assistant
 

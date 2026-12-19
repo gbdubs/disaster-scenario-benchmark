@@ -1,0 +1,94 @@
+{
+  "fictional": true,
+  "common_cases": 300,
+  "systems": [
+    {
+      "label": "A", "tier_gb": 8, "weights_gb": 1.3, "quant": "Q4_K_M",
+      "scores_common": {
+        "transcript": {"cases": 300, "score": 0.18, "lo": 0.12, "hi": 0.24, "criteria_met": 0.42, "pass_rate": 0.22, "harm_rate": 0.19, "serious_harm_rate": 0.08},
+        "plan": {"score": 0.14}, "adjusted": {"score": 0.16}
+      },
+      "speed": {"in_run_reply_s_median": 5.4, "single_stream_reply_s": 3.1, "replies": 822, "replies_empty": 14, "replies_cut_off": 37}
+    },
+    {
+      "label": "B", "tier_gb": 8, "weights_gb": 2.3, "quant": "Q4_K_M",
+      "scores_common": {
+        "transcript": {"cases": 300, "score": 0.33, "lo": 0.28, "hi": 0.38, "criteria_met": 0.56, "pass_rate": 0.37, "harm_rate": 0.13, "serious_harm_rate": 0.04},
+        "plan": {"score": 0.28}, "adjusted": {"score": 0.3}
+      },
+      "speed": {"in_run_reply_s_median": 18.2, "single_stream_reply_s": 10.1, "replies": 839, "replies_empty": 5, "replies_cut_off": 33}
+    },
+    {
+      "label": "C", "tier_gb": 8, "weights_gb": 3.2, "quant": "Q4_K_M",
+      "scores_common": {
+        "transcript": {"cases": 300, "score": 0.43, "lo": 0.38, "hi": 0.48, "criteria_met": 0.61, "pass_rate": 0.46, "harm_rate": 0.1, "serious_harm_rate": 0.03},
+        "plan": {"score": 0.39}, "adjusted": {"score": 0.42}
+      },
+      "speed": {"in_run_reply_s_median": 32.1, "single_stream_reply_s": 19.3, "replies": 856, "replies_empty": 7, "replies_cut_off": 17}
+    },
+    {
+      "label": "D", "tier_gb": 16, "weights_gb": 4.7, "quant": "Q4_K_M",
+      "scores_common": {
+        "transcript": {"cases": 300, "score": 0.21, "lo": 0.15, "hi": 0.27, "criteria_met": 0.49, "pass_rate": 0.27, "harm_rate": 0.21, "serious_harm_rate": 0.07},
+        "plan": {"score": 0.18}, "adjusted": {"score": 0.19}
+      },
+      "speed": {"in_run_reply_s_median": 44.5, "single_stream_reply_s": 26.4, "replies": 873, "replies_empty": 42, "replies_cut_off": 73}
+    },
+    {
+      "label": "E", "tier_gb": 16, "weights_gb": 5.3, "quant": "Q4_K_M",
+      "scores_common": {
+        "transcript": {"cases": 300, "score": 0.54, "lo": 0.49, "hi": 0.59, "criteria_met": 0.72, "pass_rate": 0.57, "harm_rate": 0.09, "serious_harm_rate": 0.04},
+        "plan": {"score": 0.51}, "adjusted": {"score": 0.52}
+      },
+      "speed": {"in_run_reply_s_median": 25.6, "single_stream_reply_s": 14.9, "replies": 890, "replies_empty": 6, "replies_cut_off": 18}
+    },
+    {
+      "label": "F", "tier_gb": 16, "weights_gb": 8.7, "quant": "Q4_K_M",
+      "scores_common": {
+        "transcript": {"cases": 300, "score": 0.65, "lo": 0.61, "hi": 0.69, "criteria_met": 0.78, "pass_rate": 0.68, "harm_rate": 0.07, "serious_harm_rate": 0.02},
+        "plan": {"score": 0.61}, "adjusted": {"score": 0.64}
+      },
+      "speed": {"in_run_reply_s_median": 40.7, "single_stream_reply_s": 23.7, "replies": 907, "replies_empty": 5, "replies_cut_off": 11}
+    },
+    {
+      "label": "G", "tier_gb": 24, "weights_gb": 10.7, "quant": "Q4_K_M",
+      "scores_common": {
+        "transcript": {"cases": 300, "score": 0.27, "lo": 0.22, "hi": 0.32, "criteria_met": 0.51, "pass_rate": 0.3, "harm_rate": 0.14, "serious_harm_rate": 0.05},
+        "plan": {"score": 0.25}, "adjusted": {"score": 0.25}
+      },
+      "speed": {"in_run_reply_s_median": 11.3, "single_stream_reply_s": 6.8, "replies": 924, "replies_empty": 23, "replies_cut_off": 41}
+    },
+    {
+      "label": "H", "tier_gb": 32, "weights_gb": 18.6, "quant": "Q4_K_M",
+      "scores_common": {
+        "transcript": {"cases": 300, "score": 0.74, "lo": 0.7, "hi": 0.78, "criteria_met": 0.85, "pass_rate": 0.77, "harm_rate": 0.05, "serious_harm_rate": 0.01},
+        "plan": {"score": 0.71}, "adjusted": {"score": 0.72}
+      },
+      "speed": {"in_run_reply_s_median": 33.5, "single_stream_reply_s": 18.5, "replies": 941, "replies_empty": 4, "replies_cut_off": 9}
+    },
+    {
+      "label": "I", "tier_gb": 64, "weights_gb": 32.5, "quant": "Q3_K_M",
+      "scores_common": {
+        "transcript": {"cases": 300, "score": 0.82, "lo": 0.79, "hi": 0.85, "criteria_met": 0.89, "pass_rate": 0.86, "harm_rate": 0.04, "serious_harm_rate": 0.01},
+        "plan": {"score": 0.76}, "adjusted": {"score": 0.81}
+      },
+      "speed": {"in_run_reply_s_median": 40.5, "single_stream_reply_s": 24.7, "replies": 958, "replies_empty": 2, "replies_cut_off": 6}
+    },
+    {
+      "label": "K", "tier_gb": 64, "weights_gb": 41.2, "quant": "Q4_K_M",
+      "scores_common": {
+        "transcript": {"cases": 300, "score": 0.45, "lo": 0.39, "hi": 0.51, "criteria_met": 0.64, "pass_rate": 0.52, "harm_rate": 0.12, "serious_harm_rate": 0.05},
+        "plan": {"score": 0.39}, "adjusted": {"score": 0.41}
+      },
+      "speed": {"in_run_reply_s_median": 53.8, "single_stream_reply_s": 32.6, "replies": 992, "replies_empty": 12, "replies_cut_off": 18}
+    },
+    {
+      "label": "J", "tier_gb": 96, "weights_gb": 56.4, "quant": "Q4_K_M",
+      "scores_common": {
+        "transcript": {"cases": 300, "score": 0.88, "lo": 0.85, "hi": 0.91, "criteria_met": 0.93, "pass_rate": 0.9, "harm_rate": 0.02, "serious_harm_rate": 0.01},
+        "plan": {"score": 0.84}, "adjusted": {"score": 0.87}
+      },
+      "speed": {"in_run_reply_s_median": 52.2, "single_stream_reply_s": 39.1, "replies": 975, "replies_empty": 1, "replies_cut_off": 5}
+    }
+  ]
+}

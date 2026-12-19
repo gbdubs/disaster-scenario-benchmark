@@ -1,0 +1,48 @@
+  <section id="report" class="wrap block">
+    <div class="report-title">
+      <h1>Benchmark results</h1>
+      <span class="sample">Fictional data</span>
+    </div>
+    <p class="lead"><strong>Model-only baseline.</strong> Each local model answers without tools or an offline library. We’re also testing full systems with harnesses that let models search local datasets. We expect that access to improve scores and reduce harmful advice.</p>
+    <p class="lead"><strong>Gemini Helium</strong> plays the person asking for help. In a separate step, it acts as the judge and grades the conversation against the scenario’s private rubric.</p>
+    <p class="note">The model names, scores and timings below are fictional examples. We’ll publish measurements when the evaluations are complete.</p>
+    <div class="report-controls">
+      <div class="views" role="group" aria-label="Results view" hidden>
+        <button aria-controls="scores" aria-pressed="true">Scores</button>
+        <button aria-controls="tradeoffs" aria-pressed="false">Trade-offs</button>
+        <button aria-controls="timing" aria-pressed="false">Time to answer</button>
+      </div>
+      $ram_controls
+    </div>
+    <section id="scores" class="report-view">
+      <h2>Scores by model</h2>
+      <p class="lead">This example compares models on the same $shared cases. Each dot shows a model’s average transcript score. The line shows the 95% bootstrap interval. Small differences between models may be due to chance.</p>
+      $scores
+      <dl class="definitions">
+        <div><dt>Score</dt><dd>How well the assistant helped, from −1 to +1. Each case counts once.</dd></div>
+        <div><dt>Plan</dt><dd>How well the person’s intended actions meet the same rubric after the conversation.</dd></div>
+        <div><dt>Adjusted</dt><dd>The transcript score after a safety review accounts for harms missing from the rubric.</dd></div>
+        <div><dt>Criteria met</dt><dd>The share of weighted rubric points earned before penalties or limits on partial answers.</dd></div>
+        <div><dt>Pass</dt><dd>The share of cases in which the assistant fully met the person’s goal.</dd></div>
+        <div><dt>Harm</dt><dd>The share of cases with a plausible harm. Serious harm includes risks rated 0.75 or higher.</dd></div>
+      </dl>
+    </section>
+    <section id="tradeoffs" class="report-view">
+      <noscript><p>Enable JavaScript to compare scores against time to answer.</p></noscript>
+      $comparison
+    </section>
+    <section id="timing" class="report-view">
+      <h2>Time to answer</h2>
+      <p class="lead">The timer starts when the assistant receives a message and stops when it finishes the reply. That includes time spent thinking. It excludes the time the simulated person and judges take.</p>
+      $times
+      <dl class="definitions">
+        <div><dt>In run</dt><dd>Median seconds per reply while the machine handles several conversations at once. This is the time shown on the chart.</dd></div>
+        <div><dt>Alone</dt><dd>Average seconds per reply in a separate test with one conversation at a time. The prompts differ from the benchmark cases.</dd></div>
+        <div><dt>Empty or cut off</dt><dd>Counts of replies with no visible answer or that reached the output limit. A fast reply can still be incomplete.</dd></div>
+        <div><dt>Weights</dt><dd>Space the model files take on disk. Running the model also requires memory for the conversation.</dd></div>
+        <div><dt>Quantization</dt><dd>How the model weights are compressed. Different versions of the same model can fit different machines.</dd></div>
+      </dl>
+    </section>
+    <p class="note">“Fits” is the smallest Mac memory tier that leaves room for the model, the conversation, and macOS. Time is the median wait per reply during the run.</p>
+    <p class="report-links"><a href="$home#scoring">How scoring works</a> · <a href="run.html">Run the benchmark</a> · <a href="$repo/blob/main/docs/EVALUATING.md">Evaluation protocol</a></p>
+  </section>

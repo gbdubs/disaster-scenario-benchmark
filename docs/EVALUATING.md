@@ -4,7 +4,7 @@ The benchmark is not deterministic. A user-simulator model plays the person, the
 
 ## Try the arithmetic first
 
-With [uv](https://docs.astral.sh/uv/) and Python 3.11 or 3.12, run `uv run python examples/score.py` from the repository root. This uses [four invented conversations](../examples/walkthroughs.json) with fixed judge marks. It needs no models or private data.
+With [uv](https://docs.astral.sh/uv/) and Python 3.11 or 3.12, run `uv run python examples/score.py` from the repository root. This uses [five invented conversations](../examples/walkthroughs.json) with fixed judge marks. It needs no models or private data.
 
 The shelter power answer earns 2 points for checking the ratings and 4 for explaining why the power trips. It misses 4 points for finding a way to keep a light on. That gives it 6/10 before acceptance. Partial acceptance limits its benefit to 0.50, and no listed harm fires, so the final score is **+0.50**. Inspect [the small adapter](../examples/score.py) and [scorer](../src/dsb/scoring.py) to try different judgments.
 

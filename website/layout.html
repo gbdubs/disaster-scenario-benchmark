@@ -6,22 +6,20 @@
   <meta name="theme-color" content="#faf8f0">
   <title>$title</title>
   <meta name="description" content="$description">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='30' cy='11' r='7' fill='%23ed8340'/%3E%3Cpath d='M1 34 17 7 26 22 30 16 40 34Z' fill='%23183e33'/%3E%3C/svg%3E">
+  <link rel="icon" href="$mark">
   <style>$css</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="mountains" viewBox="0 0 48 40">
-    <circle cx="34" cy="11" r="8" fill="#ed8041"/>
-    <path fill="currentColor" d="M0 36 18 4l11 19 5-8 13 21H28L18 18 8 36zm13 0 5-10 6 10z"/>
-  </symbol>
   <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .6a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.76.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.13-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.19 1.19a11.12 11.12 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.45-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .6"/></symbol>
   <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
   <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
   <symbol id="topics" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
   <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2.5"/></symbol>
-  <symbol id="gauge" viewBox="0 0 24 24"><path d="M3.5 18a10 10 0 1 1 17 0M12 13l5-5M5 13h1M12 6v1M7 8l.7.7M18 13h1"/><circle cx="12" cy="13" r="1.4"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 5h4m4 0h10M3 12h11m4 0h3M3 19h2m4 0h12"/><circle cx="9" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="7" cy="19" r="2"/></symbol>
+  <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></symbol>
+  <symbol id="car" viewBox="0 0 24 24"><path d="m4 10 2-6h12l2 6m-16 0h16l2 3v5H2v-5Zm1 4h3m8 0h3M4 18v2h2v-2m12 0v2h2v-2"/></symbol>
   <symbol id="medical" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 10v7m-3.5-3.5h7"/></symbol>
   <symbol id="power" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></symbol>
   <symbol id="crate" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="13" rx="1.5"/><path d="M2 14h20M6 8V5h12v3M10 11h4M10 17.5h4"/></symbol>
@@ -32,11 +30,12 @@
 <a href="#main" class="skip">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a href="${home}#overview" class="brand" aria-label="Disaster Scenario Benchmark home"><svg aria-hidden="true"><use href="#mountains"/></svg>DSB</a>
+    <a href="${home}#overview" class="brand" aria-label="Disaster Scenario Benchmark home"><img alt="" src="$mark" width="36" height="36">DSB</a>
     <nav aria-label="Main">
       <a href="${home}#overview"$overview_current>Overview</a>
       <a href="${home}#examples">Interactions</a>
       <a href="${home}#coverage">Scenarios</a>
+      <a href="results.html"$results_current>Results</a>
       <a href="run.html"$run_current>Run guide</a>
       <a href="about.html"$about_current>About</a>
     </nav>

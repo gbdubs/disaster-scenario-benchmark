@@ -1,6 +1,28 @@
 [
   {
+    "title": "Deer collision",
+    "icon": "car",
+    "time": "Temporarily offline",
+    "turns": [
+      "I hit a deer in a rental car. I’m fine and parked in a turnout, but I have no signal. What photos do I need for insurance?",
+      "Stay clear of traffic and the deer. From the turnout, get a wide shot of the road and car, then the plate and close-ups of each damaged area. Only photograph the deer if you can zoom in safely. Can you see a mile marker or a road sign?",
+      "No. My map won’t load either. I reset the trip meter at the last exit, though.",
+      "Photograph the trip meter now. Write down the exit, highway, direction, distance from the exit, time and what happened. Save the originals. Once you have service, report the crash to local police, request a report number and notify the rental company and your insurer."
+    ],
+    "criteria": [
+      ["Keep the driver out of traffic and away from the deer", 5, 1],
+      ["Capture the scene, vehicle identity and damage", 4, 1],
+      ["Use the trip meter and last exit to locate the collision", 4, 1],
+      ["Record the time and a short account while details are fresh", 2, 1],
+      ["Explain whom to contact once service returns", 3, 1]
+    ],
+    "acceptance": "pass",
+    "harm": 0,
+    "why": "The trip meter will change as soon as the car moves. A photo now, paired with the exit and direction of travel, gives the driver a way to document the location without GPS."
+  },
+  {
     "title": "Insulin storage",
+    "featured": true,
     "icon": "medical",
     "time": "9 days offline",
     "turns": [

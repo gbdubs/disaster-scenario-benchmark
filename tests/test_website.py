@@ -40,7 +40,7 @@ class Page(HTMLParser):
 
 def test_offline_page_and_public_examples():
     site = build.build()
-    assert set(site) == {"index.html", "run.html", "about.html"}
+    assert set(site) == {"index.html", "results.html", "run.html", "about.html"}
     pages = {name: Page(html) for name, html in site.items()}
     for name, page in pages.items():
         assert page.targets <= page.ids
@@ -52,20 +52,57 @@ def test_offline_page_and_public_examples():
         assert "Pilot results" not in site[name] and "dsb-pilots" not in site[name]
     html = site["index.html"]
     page = pages["index.html"]
-    assert [score(e)["score"] for e in examples()] == [1, .5, -.5, 1]
-    assert {e["time"].split()[1] for e in examples()} == {"hours", "days", "months", "years"}
+    assert [score(e)["score"] for e in examples()] == [1, 1, .5, -.5, 1]
+    assert [e["time"] for e in examples()] == [
+        "Temporarily offline", "9 days offline", "6 hours offline", "8 months offline", "2 years offline",
+    ]
+    assert examples()[0]["title"] == "Deer collision"
+    assert re.findall(r'aria-controls="(example-\d+)" aria-pressed="true"', html) == ["example-1"]
+    assert html.count("Show graded rubric") == len(examples())
     for e in examples():
         assert e["title"] in html and e["time"] in html and f'{score(e)["score"]:+.2f}' in html
         if "source" in e:
             assert e["source"]["url"] in html
     assert "Scored Interactions" in html
-    assert "too small to rank" in html
-    assert {"results", "run", "about"}.isdisjoint(page.ids)
+    assert {"benchmark", "systems", "results"} <= page.ids
+    assert {"run", "about"}.isdisjoint(page.ids)
+    assert "Fictional data" in html
+    assert re.findall(r"<b>(\w+)</b>Underway", html) == ["Models", "Harnesses", "Datasets"]
+    assert "Pareto frontier" in html and "Maximum RAM" in html
     assert 'class="toggle-topics"' in html and 'aria-expanded="false"' in html
     assert html.index('id="examples"') < html.index('id="scoring"') < html.index('id="coverage"')
     assert 'href="https://grady.dev"' in site["about.html"] and "fact-checked 2%" in site["about.html"]
     assert "5,183 conversations" in site["run.html"]
     check_coverage(page)
+
+
+def test_campaign_preview():
+    site = build.build("custom.html")
+    report = json.loads((build.HERE / "sample_results.json").read_text())
+    assert report["fictional"] is True
+    details = site["results.html"]
+    assert 'href="custom.html#scoring"' in details
+    assert 'href="results.html" aria-current="page"' in details
+    assert {"scores", "timing", "tradeoffs"} <= Page(details).ids
+    assert "epochs" not in Page(details).ids and "By epoch" not in details
+    assert "Gemini Helium" in details and "full systems" in details
+    for html in [site["custom.html"], details]:
+        assert "Fictional data" in html and "Median time to answer" in html
+        assert "model-only baseline" in html.lower()
+        assert re.findall(r'<button value="(\d+)" aria-pressed="true"', html) == ["16"]
+        assert "tokens per second" not in html.lower()
+        assert re.findall(r'<button value="(\d+)" aria-pressed=', html) == ["8", "16", "24", "32", "64", "96"]
+        rows = re.findall(r'data-time="([\d.]+)" data-score="([\d.]+)"', html)
+        assert [(float(t), float(s)) for t, s in rows] == sorted(
+            (m["speed"]["in_run_reply_s_median"], m["scores_common"]["transcript"]["score"])
+            for m in report["systems"]
+        )
+    for m in report["systems"]:
+        t = m["scores_common"]["transcript"]
+        assert t["cases"] == report["common_cases"]
+        assert 0 <= t["serious_harm_rate"] <= t["harm_rate"] <= 1
+        assert 0 <= m["speed"]["in_run_reply_s_median"] <= 60
+        assert 0 <= t["lo"] <= t["score"] <= t["hi"] <= 1
 
 
 def test_archived_pilots():
@@ -83,7 +120,8 @@ def test_archived_pilots():
 
 def test_readme_matches_featured_example():
     readme = (build.HERE.parent / "README.md").read_text()
-    featured = examples()[0]
+    featured, = (e for e in examples() if e.get("featured"))
+    assert featured["title"] == "Insulin storage"
     assert [line.split(" — ", 1)[1] for line in readme.splitlines()
             if line.startswith(("> **Person** — ", "> **Assistant** — "))] == featured["turns"]
     assert featured["why"] in readme
