@@ -67,6 +67,6 @@ uv run python scripts/pilot_results.py        # after pulling matching evidence 
 ## Keeping the test honest
 
 - Case files contain rubrics and reference answers. They must never be readable by the system under test, and must never go into a retrieval corpus.
-- Every case file and every segment README carries a canary string (`canary` in `data.lock.json`). If a model can reproduce it, benchmark data has leaked into its training set.
+- Every case file and every segment README carries a canary string. You can search a training corpus for it to locate possible copies. The string also appears in the public `data.lock.json` and `benchmark.yaml`, so a model reproducing it alone does not establish that it saw the cases.
 - The data is BSD0-licensed, so nothing forbids redistribution. Even so, do not post the case files in plain text on the open web or train on them: the archives are zips, and the bucket is private for now, to keep the cases out of training crawls.
 - Tune on `dev` (500 cases: 100 from each timescale, spread across difficulty). Report on `test` (4,500).

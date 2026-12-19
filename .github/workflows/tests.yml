@@ -2,6 +2,9 @@ name: tests
 on:
   push:
   pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -15,6 +18,10 @@ jobs:
           name: benchmark-site
           path: build/site/*.html
           if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: build/site
   workbench-ui:
     runs-on: ubuntu-latest
     steps:
@@ -26,3 +33,19 @@ jobs:
           cache-dependency-path: workbench/ui/package-lock.json
       - run: npm --prefix workbench/ui ci
       - run: npm --prefix workbench/ui run build
+  pages:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [test, workbench-ui]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
