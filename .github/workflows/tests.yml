@@ -18,10 +18,12 @@ jobs:
           name: benchmark-site
           path: build/site/*.html
           if-no-files-found: error
+      - run: uv run python -m website.build --web
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          path: build/site
+          path: build/web
   workbench-ui:
     runs-on: ubuntu-latest
     steps:

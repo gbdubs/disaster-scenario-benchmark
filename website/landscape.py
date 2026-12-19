@@ -392,4 +392,19 @@ a += (
     * np.minimum(1, alpha * 1.85)
 )[:, :, None]
 im = Image.fromarray(np.clip(a, 0, 255).astype("uint8")).resize((2700, 990), Image.Resampling.LANCZOS)
-im.save(ASSETS / "range.webp", quality=86)
+original = ASSETS / "range.webp"
+im.save(original, quality=86)
+
+# Derive web assets from the same image shipped in the offline build.
+with Image.open(original) as desktop:
+    # Exclude the sides that never appear at the mobile layout's 84% object position.
+    mobile = desktop.crop((504, 0, 2604, 990))
+    for name, source, widths in (
+        ("range", desktop, (960, 1680, 2400)),
+        ("range-mobile", mobile, (600, 1050, 1320)),
+    ):
+        for width in widths:
+            size = (width, round(width * source.height / source.width))
+            source.resize(size, Image.Resampling.LANCZOS).save(
+                ASSETS / f"{name}-{width}.webp", quality=82, method=6
+            )

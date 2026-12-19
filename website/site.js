@@ -10,18 +10,15 @@ function chooseExample(button) {
 buttons.forEach((button) =>
   button.addEventListener("click", () => chooseExample(button)),
 );
-chooseExample(document.querySelector('.choices [aria-pressed="true"]'));
 
 const toggle = document.querySelector(".toggle-topics");
 const topics = document.querySelector("#topic-counts");
-const extraRows = [...topics.tBodies[0].rows].slice(10);
+const extraRows = topics.querySelectorAll(".extra-topic");
 function showAllTopics(expanded) {
   toggle.setAttribute("aria-expanded", String(expanded));
   for (const row of extraRows) row.hidden = !expanded;
   topics.tFoot.hidden = !expanded;
 }
-toggle.hidden = false;
-showAllTopics(false);
 toggle.addEventListener("click", () => {
   const expand = toggle.getAttribute("aria-expanded") === "false";
   showAllTopics(expand);
@@ -54,7 +51,6 @@ function markLocation() {
 }
 window.addEventListener("scroll", markLocation, { passive: true });
 window.addEventListener("resize", markLocation);
-document.documentElement.classList.add("js");
 
 const dialog = document.querySelector("#scenario");
 const preview = dialog.querySelector(".preview");
